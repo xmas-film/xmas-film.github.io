@@ -26,6 +26,8 @@ jobs:
         with:
           node-version: '22'
       - uses: actions/configure-pages@v5
+      - name: Check sitemap and Google verification protection
+        run: node --test scripts/search-index.test.cjs
       - name: Generate index.html from original HTML
         run: node scripts/build-pages.mjs
       - uses: actions/upload-pages-artifact@v3

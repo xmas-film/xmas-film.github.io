@@ -1,5 +1,22 @@
 Публікація https://xmas-film.github.io/
 
+Індексація Google (2026-12-17):
+sitemap.xml і robots.txt генеруються автоматично під час «Підготувати оновлення GitHub»
+та повторно під час збірки GitHub Pages. Спільний генератор: scripts/search-index.cjs.
+До sitemap входять усі HTML-сторінки з публічного набору збірки, крім службових
+google*.html. index.html представлено адресою https://xmas-film.github.io/;
+оригінальна адреса SI_GitHub_Xmas_collection_page.html також збережена в sitemap.
+Окремих сторінок фільмів немає; фільтри й фрагменти URL не створюють нових сторінок.
+robots.txt дозволяє сканування та посилається на https://xmas-film.github.io/sitemap.xml.
+Не видаляти google6e52af575685c05e.html: локальний експорт не керує цим файлом,
+а збірка зупиниться, якщо він відсутній або має неправильний вміст.
+Файл копіюється у _site без змін і перевіряється побайтово.
+Перевірка: node --test scripts/search-index.test.cjs; node scripts/build-pages.mjs.
+Після Commit і Push перевірити /robots.txt, /sitemap.xml та
+/google6e52af575685c05e.html на публічному сайті; у Google Search Console
+подати https://xmas-film.github.io/sitemap.xml у розділі Sitemaps.
+Наявність sitemap не гарантує включення сторінок до індексу Google.
+
 Репозиторій має належати користувачу/організації xmas-film і називатися xmas-film.github.io.
 Саме перейменування репозиторію іншого власника не створює цю адресу.
 Git remote origin: https://github.com/xmas-film/xmas-film.github.io.git

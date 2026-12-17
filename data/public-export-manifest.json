@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "siteVersion": "1.1.0",
-  "version": "12.479",
-  "updatedAt": "2026-12-17T20:19:30.205Z",
+  "version": "12.480",
+  "updatedAt": "2026-12-17T20:56:05.774Z",
   "count": 806,
   "files": [
     "assets/placeholders/Other.png",
@@ -300,6 +300,7 @@
     "assets/ai-posters/local-b3e455eb-5f6d-4ce3-9c93-ed690c52c8a6_Merry_Christmas_Aubrey_Flint.webp",
     "assets/ai-posters/local-e9c21348-faf3-4a84-9bde-1e994e1ad3b8_In_a_Holidaze.webp",
     "assets/ai-posters/local-da2c7838-7f85-441c-b843-5f2ba942c810_A_Dogs_Perfect_Christmas.webp",
+    "assets/ai-posters/local-5740e85b-5388-49b5-8390-ee0ad2d0489e_The_Christmas_Switch.webp",
     "Xmas_public.xlsx",
     "data/catalog.json",
     "data/catalog-data.js",
@@ -3480,7 +3481,7 @@
     },
     {
       "id": "local-5740e85b-5388-49b5-8390-ee0ad2d0489e",
-      "hash": "0fbb1f3a029a078f0d4c845cbd02c4ea18b534deda55681eb9068aeb4bd59cd2"
+      "hash": "304bfb02dabec1ba0a6f9652caefff0ab8cb4a0c5392fac932adff979f1a9ab4"
     },
     {
       "id": "local-2f18ebda-c8e0-4951-9079-c86441bb056b",
@@ -3531,5 +3532,5 @@
       "hash": "765252a68c20facd7b0bb3e866cc756383df9547fce98db6674d5d55affcb1e3"
     }
   ],
-  "xlsxSha256": "c98c3cdac57bf9e1aca2e047b258d23c3944e0972a58389df2fe71013f1d4edb"
+  "xlsxSha256": "4fe3318f56ca7b711b523770ecf0e5d8c175574b6a5623a9d2e613d0ea8b360a"
 }
