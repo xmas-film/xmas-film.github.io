@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "siteVersion": "1.1.0",
-  "version": "12.476",
-  "updatedAt": "2026-12-15T21:04:34.213Z",
+  "version": "12.479",
+  "updatedAt": "2026-12-17T20:19:30.205Z",
   "count": 806,
   "files": [
     "assets/placeholders/Other.png",
@@ -37,6 +37,7 @@
     "assets/ai-posters/025_14_Potiah_do_Rizdva.webp",
     "assets/ai-posters/025_18_Vartovi_Rizdva.webp",
     "assets/ai-posters/025_23_Jingle_Bell_Heist.webp",
+    "assets/ai-posters/025_25_Mission_Santa_Yoyo_to_the_Rescue.webp",
     "assets/placeholders/USA_caton.png",
     "assets/placeholders/GB__2000-2026.png.png",
     "assets/ai-posters/024_01_The_New_Year_That_Never_Came.webp",
@@ -45,13 +46,17 @@
     "assets/ai-posters/024_12_That_Christmas.webp",
     "assets/ai-posters/024_17_Small_Things_Like_These.webp",
     "assets/ai-posters/024_29_Red_One.webp",
+    "assets/ai-posters/024_30_Trefliki_ratuja_swieta.webp",
     "assets/placeholders/PL__2011-2026.png.png",
+    "assets/ai-posters/024_34_Niko_Beyond_the_Northern_Lights.webp",
     "assets/ai-posters/024_45_Our_Little_Secret.webp",
     "assets/ai-posters/024_52_Novorichna_zmina.webp",
     "assets/ai-posters/023_01_The_Holdovers_v2.webp",
     "assets/ai-posters/023_02_A_Biltmore_Christmas.webp",
+    "assets/ai-posters/023_05_Mog_s_Christmas.webp",
     "assets/ai-posters/023_06_Take_Me_Back_for_Christmas.webp",
     "assets/ai-posters/023_10_Christmas_at_Cobblers_Street.webp",
+    "assets/ai-posters/023_27_Diary_of_a_Wimpy_Kid_Christmas_Cabin_Fever.webp",
     "assets/ai-posters/023_28_Genie.webp",
     "assets/ai-posters/023_32_Your_Christmas_or_Mine_2.webp",
     "assets/ai-posters/023_35_Family_Switch.webp",
@@ -65,7 +70,10 @@
     "assets/ai-posters/022_18_Your_Christmas_or_Mine.webp",
     "assets/ai-posters/022_20_Something_from_Tiffanys.webp",
     "assets/ai-posters/022_23_The_Noel_Diary.webp",
+    "assets/ai-posters/022_24_Scrooge_A_Christmas_Carol.webp",
+    "assets/ai-posters/022_30_Reindeer_in_Here.webp",
     "assets/ai-posters/022_40_Falling_for_Christmas.webp",
+    "assets/ai-posters/021_05_Shaun_the_Sheep_The_Flight_Before_Christmas.webp",
     "assets/ai-posters/021_09_Robin_Robin.webp",
     "assets/ai-posters/021_15_A_Boy_Called_Christmas.webp",
     "assets/ai-posters/021_16_8_Bit_Christmas.webp",
@@ -73,13 +81,17 @@
     "assets/ai-posters/021_20_The_Green_Knight.webp",
     "assets/ai-posters/021_24_Love_Hard.webp",
     "assets/ai-posters/021_29_Godmothered.webp",
+    "assets/ai-posters/021_31_A_Conspiracy_Carol.webp",
     "assets/ai-posters/020_01_The_Goes_Wrong_Show_The_Nativity.webp",
     "assets/ai-posters/020_02_Dash_and_Lily_1_season.webp",
     "assets/ai-posters/020_12_Pekelna_Khoruhva_abo_Kozatske_Rizdvo.webp",
     "assets/ai-posters/020_13_Just_Another_Christmas.webp",
     "assets/ai-posters/020_17_Mii_didus_Did_Moroz.webp",
     "assets/ai-posters/020_18_Jingle_Jangle_A_Christmas_Journey.webp",
+    "assets/ai-posters/020_23_Alien_Xmas.webp",
     "assets/ai-posters/020_25_The_Christmas_Chronicles_2.webp",
+    "assets/ai-posters/020_29_Twas_the_Coup_Before_Christmas.webp",
+    "assets/ai-posters/020_38_Christmas_at_Cattle_Hill.webp",
     "assets/ai-posters/019_01_Gavin_and_Stacey_Christmas_Special_2019.webp",
     "assets/ai-posters/019_02_Claus.webp",
     "assets/ai-posters/019_03_The_Goes_Wrong_Show_The_Spirit_of_Christmas.webp",
@@ -91,14 +103,17 @@
     "assets/ai-posters/018_05_No_Sleep_Til_Christmas.webp",
     "assets/ai-posters/018_13_Pryhody_S_Mykolaia.webp",
     "assets/ai-posters/018_18_Krokodyl.webp",
+    "assets/ai-posters/018_20_Elliot_the_Littlest_Reindeer.webp",
     "assets/ai-posters/017_01_The_Shepherd_A_Story_of_the_First_Christmas.webp",
     "assets/ai-posters/017_03_Four_Springs.webp",
     "assets/ai-posters/017_04_Phantom_Thread.webp",
     "assets/ai-posters/017_08_The_Man_Who_Invented_Christmas.webp",
     "assets/ai-posters/017_16_Christmas_and_Co.webp",
     "assets/ai-posters/017_20_Daddys_Home_2.webp",
+    "assets/ai-posters/017_25_Muumien_taikatalvi.webp",
     "assets/ai-posters/017_26_A_Bad_Moms_Christmas.webp",
     "assets/ai-posters/017_27_Listy_do_M_3.webp",
+    "assets/ai-posters/017_28_Sorcery_in_the_Big_City.webp",
     "assets/ai-posters/017_29_Novyi_rik_u_simeinomu_koli.webp",
     "assets/ai-posters/016_01_Snowfall.webp",
     "assets/ai-posters/015_02_Carol.webp",
@@ -115,6 +130,7 @@
     "assets/ai-posters/014_13_One_Christmas_Eve.webp",
     "assets/ai-posters/014_18_1_plus_1_Vdoma.webp",
     "assets/ai-posters/013_07_Angels_Sing.webp",
+    "assets/ai-posters/013_10_Saving_Santa.webp",
     "assets/ai-posters/012_02_The_Hunt.webp",
     "assets/ai-posters/012_03_A_Moody_Christmas.webp",
     "assets/placeholders/USA__1970-1990.png.png",
@@ -126,10 +142,12 @@
     "assets/ai-posters/011_09_Ice_Age_A_Mammoth_Christmas.webp",
     "assets/ai-posters/011_10_12_Dates_of_Christmas.webp",
     "assets/ai-posters/011_12_A_Very_Harold_and_Kumar_3D_Christmas.webp",
+    "assets/ai-posters/011_15_The_Smurfs_A_Christmas_Carol.webp",
     "assets/ai-posters/011_17_New_Years_Eve.webp",
     "assets/ai-posters/010_03_The_Disappearance_of_Haruhi_Suzumiya.webp",
     "assets/placeholders/USA__2000-2010.png",
     "assets/ai-posters/010_07_Rare_Exports_A_Christmas_Tale.webp",
+    "assets/ai-posters/010_08_Santa_s_Apprentice.webp",
     "assets/ai-posters/010_11_Christmas_Cupid.webp",
     "assets/ai-posters/010_12_Donkeys_Christmas_Shrektacular.webp",
     "assets/ai-posters/009_01_Its_Always_Sunny_in_Philadelphia_A_Very_Sunny_Christmas.webp",
@@ -148,6 +166,7 @@
     "assets/ai-posters/006_02_Fireworks_Wednesday.webp",
     "assets/ai-posters/006_03_The_Holiday.webp",
     "assets/ai-posters/994_04_The_Santa_Clause.webp",
+    "assets/ai-posters/006_06_Thugaboo_A_Miracle_on_D_Roc_s_Street.webp",
     "assets/ai-posters/006_07_Unaccompanied_Minors.webp",
     "assets/ai-posters/006_09_Deck_the_Halls.webp",
     "assets/ai-posters/005_01_Joyeux_Noel.webp",
@@ -168,7 +187,10 @@
     "assets/ai-posters/002_02_Morvern_Callar.webp",
     "assets/ai-posters/001_01_Serendipity.webp",
     "assets/ai-posters/001_02_Bridget_Joness_Diary.webp",
+    "assets/ai-posters/001_04_The_Santa_Claus_brothers.webp",
+    "assets/ai-posters/001_05_Christmas_Carol_The_Movie.webp",
     "assets/placeholders/PL__1991-2010.png.png",
+    "assets/ai-posters/000_03_The_Life_and_Adventures_of_Santa_Claus.webp",
     "assets/ai-posters/000_04_The_Family_Man.webp",
     "assets/ai-posters/000_07_How_the_Grinch_Stole_Christmas.webp",
     "assets/ai-posters/999_01_Cosy_Dens.webp",
@@ -232,6 +254,7 @@
     "assets/ai-posters/964_01_Rudolph_the_Red_Nosed_Reindeer.webp",
     "assets/ai-posters/961_01_Placido.webp",
     "assets/placeholders/GB__1900-1969.png",
+    "assets/ai-posters/961_03_Vechory_na_khutori_bilia_Dykanky.webp",
     "assets/ai-posters/961_04_Blast_of_Silence.webp",
     "assets/ai-posters/961_05_Pocketful_of_Miracles.webp",
     "assets/ai-posters/960_01_The_Apartment.webp",
@@ -441,7 +464,7 @@
     },
     {
       "id": "025_25",
-      "hash": "a6c15a50eca94725fad8aa4ea25cbb1da85a0f0a5de800674a038378a450e1d7"
+      "hash": "38a7df9317688b17838c0ac4c19e97f895b074903b45d7120c6def00c6ff3d85"
     },
     {
       "id": "025_26",
@@ -577,7 +600,7 @@
     },
     {
       "id": "024_30",
-      "hash": "f50fd94e28fa47e59d9085b1e5fbb3ac1d267be0fff98a7f98d715bb879b32a1"
+      "hash": "8df1653bd03f121234303d665f676a3e20f0c2271956114200898367f8079039"
     },
     {
       "id": "024_31",
@@ -593,7 +616,7 @@
     },
     {
       "id": "024_34",
-      "hash": "b3ff00902c6008f03b7f6134b465b219012f4c58fb17c71966fab87efdb9082e"
+      "hash": "23d0eb54e71154056a313d53308001475b07a6639152cd0d0e1a95fb5dce01f6"
     },
     {
       "id": "024_35",
@@ -685,7 +708,7 @@
     },
     {
       "id": "023_05",
-      "hash": "89a8358bc91502050d508dbe9871a65a092edc5111f7cbecb91e424d2f5b403e"
+      "hash": "41067fafa417c907e3d50d2b466cbe93fd44b32c7f18dd5d1237b4ef09c1f470"
     },
     {
       "id": "023_06",
@@ -773,7 +796,7 @@
     },
     {
       "id": "023_27",
-      "hash": "a67bebf8950fbc90101e5ed316b838f59346f43c1cbc65493cb9e0255538e819"
+      "hash": "576de94ec45fba03c91d082fd9bac4b4f014d0d7fbbd78f0aff2683128679eb8"
     },
     {
       "id": "023_28",
@@ -981,7 +1004,7 @@
     },
     {
       "id": "022_24",
-      "hash": "5627d1b5e54d3806e9a0788f1e20758f6cbcaee4b47c2090cd9e5a54f9e4bc57"
+      "hash": "d294c0345fa6a498dd71034ebd3d905d0ccd9c7478fd044906727e692a7cba23"
     },
     {
       "id": "022_25",
@@ -1005,7 +1028,7 @@
     },
     {
       "id": "022_30",
-      "hash": "06a5a1830e0be41014288bcd931db101458e85baeb8f085b17743c4186417de1"
+      "hash": "7eee54afba1d157bcfcadcdf820a3422995d5b1946bf22caa241f60fc9c27400"
     },
     {
       "id": "022_31",
@@ -1077,7 +1100,7 @@
     },
     {
       "id": "021_05",
-      "hash": "8eb30e2e9c90fdca7f2f132628b8b4d2c0c44a40d7d0fbd7ebc33eb5111b9f20"
+      "hash": "5de9fd7266e7f205cfbacb0b78ee2de18b856c5005c9746f5659078f11fb235d"
     },
     {
       "id": "021_06",
@@ -1181,7 +1204,7 @@
     },
     {
       "id": "021_31",
-      "hash": "3f457773c9aa65f909f6cf2579e16d622989dee57d27de496ff544e63238beef"
+      "hash": "f4e84f4a6c57a7bb7e5a4ed97e848d20af4ce31e6e611355161b6a208739dbd7"
     },
     {
       "id": "021_32",
@@ -1353,7 +1376,7 @@
     },
     {
       "id": "020_23",
-      "hash": "0e0bc63948fd14a697059bfacecd74fce9f4bda907a40092d3282019d6e814aa"
+      "hash": "fc8cdf8349c6fad200a2687b625b6410ef11f7ed13d8acb170126e6ab0eea860"
     },
     {
       "id": "020_24",
@@ -1377,7 +1400,7 @@
     },
     {
       "id": "020_29",
-      "hash": "eba6bd9c81a7d252391e7d04209d6a807f87788bb2e9f5cbbb85af82924a3b1f"
+      "hash": "fd93ac2ce901871c931dd4a23c8898680921c0be7d6e888d734f7b9b2fcc8c9c"
     },
     {
       "id": "020_30",
@@ -1413,7 +1436,7 @@
     },
     {
       "id": "020_38",
-      "hash": "80ff8e2ed8ef67672f298f03c8ae2247f4ef30290077c44a0091019b035760ab"
+      "hash": "6835ec8e932e6a34d340da69e5217afaadbc7dce3c60d93de8db9fc9061926b2"
     },
     {
       "id": "020_39",
@@ -1581,7 +1604,7 @@
     },
     {
       "id": "018_20",
-      "hash": "9fcf7d9b9b5308ad1e896951075922f5a98a334d6ee9d9849538ab51dca621e8"
+      "hash": "eb0d671c2a2989b2c8df27c051c43288a20b41daafde140bf9dcc96c53a59b16"
     },
     {
       "id": "017_01",
@@ -1681,7 +1704,7 @@
     },
     {
       "id": "017_25",
-      "hash": "ab3c37851dde81ca80d6a0e69c4e2502aea2edb44a88c721b5d558492b5b9a43"
+      "hash": "7ed16b42d338543119ae7b9b1e4473474538eefa988bd24f13f87037b6d0e7b3"
     },
     {
       "id": "017_26",
@@ -1693,7 +1716,7 @@
     },
     {
       "id": "017_28",
-      "hash": "929176d74d6d50257cf24ff117d18dbdd467f55b03daa73036d14a96ecf834e4"
+      "hash": "8beb7975240116bb3c6d977d031b87e5b78564c493d568ec7216875e11b068c2"
     },
     {
       "id": "017_29",
@@ -1921,7 +1944,7 @@
     },
     {
       "id": "013_10",
-      "hash": "92817933422c043f37293b95803c7294295e254a953045bdf4829ef1a552e077"
+      "hash": "a4b9293a4f30d71494f0c483b4946a5a1120bf5c40284cb18e8fbd25bfb5dc60"
     },
     {
       "id": "013_11",
@@ -2049,7 +2072,7 @@
     },
     {
       "id": "011_15",
-      "hash": "bfde5251b623f9de67fb00b9daabed21b79c2e62e7de44d7efa8f42436e16d39"
+      "hash": "d901d8b9563af601cdfb58a54f2abc01acd8e4a56569478afb33a2371e3c9fbc"
     },
     {
       "id": "011_16",
@@ -2097,7 +2120,7 @@
     },
     {
       "id": "010_08",
-      "hash": "700f1c1e208bd29f2cd5893776c864e7ddb211eac7241413b9b485bd306909f3"
+      "hash": "8c96219380c106735a9618a22a418ba39b484483582c3073bf7a457cfe7e00e9"
     },
     {
       "id": "010_09",
@@ -2253,7 +2276,7 @@
     },
     {
       "id": "006_06",
-      "hash": "88103ec713a2f26eb389e10352771a1cc18912dacca1871d06b319002b7321dc"
+      "hash": "14e1ece6c8a3bc425d268d5036737d0896bdaf5c3a457f4ce8547a9adb8e8c87"
     },
     {
       "id": "006_07",
@@ -2461,11 +2484,11 @@
     },
     {
       "id": "001_04",
-      "hash": "092170e2a117ea5ed024b3a1cc1c686bbd40b5f9932977b927cf804300b2ca7d"
+      "hash": "5e48c2a5b736a59263bb44499fc6bc70152d54c224e3f89401d20da83983aeb4"
     },
     {
       "id": "001_05",
-      "hash": "7a5988a5264c7b44284cc22e01bf6361deff31c527eb4783e02646f8193e018f"
+      "hash": "0d46e7c7c9bc4b33fd3b5bdd18b98b252566b3c3822c04b620d172888ebef393"
     },
     {
       "id": "002_10",
@@ -2481,7 +2504,7 @@
     },
     {
       "id": "000_03",
-      "hash": "9943458de3672c4c4cc699c2b83ce9ae63054297f2b92cde26243ca4a857822d"
+      "hash": "e9f4c1358ef30ba8e44f9213a2d4dc1477c5180e663854b12a9a810906b480a2"
     },
     {
       "id": "000_04",
@@ -3129,7 +3152,7 @@
     },
     {
       "id": "961_03",
-      "hash": "cd1b5bc518753cfbf86c0a0d6ce950f3982f45d158f812bded83c0cd8f88be0b"
+      "hash": "c46372e96cea8b187649456c810a735f3f5b48b5f64ab9ae0a48217764ababb7"
     },
     {
       "id": "961_04",
@@ -3457,56 +3480,56 @@
     },
     {
       "id": "local-5740e85b-5388-49b5-8390-ee0ad2d0489e",
-      "hash": "3def7dbe2d321bb7121cd93a4c9720010e12042d52e684e7a5f58eca608fc5e9"
+      "hash": "0fbb1f3a029a078f0d4c845cbd02c4ea18b534deda55681eb9068aeb4bd59cd2"
     },
     {
       "id": "local-2f18ebda-c8e0-4951-9079-c86441bb056b",
-      "hash": "a4abf39ed692e461bb3a131340886dae17e5791c40135238bbde31b88627aab3"
+      "hash": "29605219cc7cf4a08d3edd35d89c8f7eae6ac368b10045c9c887711145974b25"
     },
     {
       "id": "local-1cbf6382-f239-40fe-8733-2651b77bb379",
-      "hash": "3868ef0c03b05ab5ab589082b39f4612d22a7a4ea022570b71639a8b0dcccc03"
+      "hash": "54c8fdaeabdc897dfeb7c4ae9beb778710c3b2aa81a5c6607bf19ac7837f74de"
     },
     {
       "id": "local-4d45d7ef-0c2c-4e5f-a954-b0dc746adaaf",
-      "hash": "561d05d2645f57ea976f1782f8ff11d6d8f195910d326acc6a661827ec3909b3"
+      "hash": "24bbd1130d98b78da29e73626741e4b5c1fe565a1598eddd7e9c6631982ec73d"
     },
     {
       "id": "local-3807b277-c94d-4028-ae7f-3130252414ce",
-      "hash": "baeb5fa79cc9576cc5a08c6fbdda1b3eaaa65b2d13b30076d969f0c7f2bb2f7b"
+      "hash": "795063b037cfadf7bebac77dc3b5080c7f1d892880cecba82a918d24a5b7b52a"
     },
     {
       "id": "local-75cb3fd2-7ac6-4502-91d8-5cd7c41794a5",
-      "hash": "f1b79d731af63976677e167f7ba1988f4df916df9a524f097815217f6e91b8a4"
+      "hash": "b61be2ea9a8bb7d76742955cef67e3417f17a934bf03bd80041032f0eccab0c6"
     },
     {
       "id": "local-f944d290-cc2b-42a6-9152-987c0550364a",
-      "hash": "51bd7f9912f0c7e7babc0657570e7914854edd78f541f7821cdd8f94ecdccde7"
+      "hash": "740c8f42e654a8abd0f4f03c705cb5b92be07fa33888b880fe8df8ed111b640c"
     },
     {
       "id": "local-97b9ebee-b177-4ac6-9736-8fa687c96db6",
-      "hash": "4297af2fa7e2a99c8d1468a893bd1fdac51a76effa845baf0547d1d14e86cab5"
+      "hash": "bf2f3ea1c563a239aefe7b38a6e0b65ea9db83add5cbed502d185b185f59e0ff"
     },
     {
       "id": "local-dfa746c1-cf9f-4109-9786-843a90404a7e",
-      "hash": "92930b61886517f96d30dc3bd645f952256caa4fc08231a5e0bac0314910eb2e"
+      "hash": "d574c6d869c2b273178c2e9f74f0164134243613b0cf434a2dfba40186f55fe4"
     },
     {
       "id": "local-23cef1aa-8b1d-4eb3-82e1-6d835f4931cb",
-      "hash": "68d6f31b31390478ac9534ee5fc4dea1a3d8a1b4dee81f80985a3bf0500bd872"
+      "hash": "3160b25307bb70a93f45621d8574660d7e7b3df0f2ecd8b8e11870ea7bc48706"
     },
     {
       "id": "local-c4f8c2a8-0248-42a3-8a01-ddb48b55e861",
-      "hash": "15d27e3538cc80c83e15634df31024fad30d1768397317bda2c0911c3116623f"
+      "hash": "5f042922a14b55cbe896c93b6c3665618ea3bb74ac95adccae4ad0d71ecf6e3e"
     },
     {
       "id": "local-feee00e1-6b80-4cd1-86c6-63dd5b5ee7f4",
-      "hash": "ba7370e7620b593deb0252068169f6a5ceb20d623e79d94a899a57e4da519618"
+      "hash": "eefb862a4fe3742bc75801aabc097595656d41a347dd9775649062b997ec5ea0"
     },
     {
       "id": "local-a204d083-ac2c-43ec-9179-6c5b27125231",
-      "hash": "e50b9a019e3a6f8f4247983c22fafc38f26d0e7f265d2ae34e30096b3f1a630b"
+      "hash": "765252a68c20facd7b0bb3e866cc756383df9547fce98db6674d5d55affcb1e3"
     }
   ],
-  "xlsxSha256": "ab6a12d9970cf379a41a1275746b0453ccc1e7a58cfdc6d2ed0f48c35cb1be90"
+  "xlsxSha256": "c98c3cdac57bf9e1aca2e047b258d23c3944e0972a58389df2fe71013f1d4edb"
 }
