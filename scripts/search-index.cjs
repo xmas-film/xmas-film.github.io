@@ -25,8 +25,8 @@ async function publicPages(root) {
   return [...new Set(pages)].sort();
 }
 
-async function searchFiles(root) {
-  const pages = await publicPages(root);
+async function searchFiles(root, {extraPages = [], canonicalAliases = []} = {}) {
+  const pages = [...new Set([...(await publicPages(root)), ...extraPages])].filter(name => !canonicalAliases.includes(name)).sort();
   const urls = pages.map(name => new URL(name.split('/').map(encodeURIComponent).join('/'), origin).href);
   return new Map([
     ['sitemap.xml', Buffer.from('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map(url => '  <url><loc>' + escapeXML(url) + '</loc></url>').join('\n') + '\n</urlset>\n')],

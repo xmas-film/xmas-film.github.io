@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "siteVersion": "1.1.0",
-  "version": "12.480",
-  "updatedAt": "2026-12-17T20:56:05.774Z",
+  "siteVersion": "1.1.1",
+  "version": "12.481",
+  "updatedAt": "2026-12-18T07:02:57.325Z",
   "count": 806,
   "files": [
     "assets/placeholders/Other.png",
@@ -304,6 +304,9 @@
     "Xmas_public.xlsx",
     "data/catalog.json",
     "data/catalog-data.js",
+    "catalogue.html",
+    "sitemap.xml",
+    "robots.txt",
     "data/public-export-manifest.json"
   ],
   "records": [
@@ -3532,5 +3535,5 @@
       "hash": "765252a68c20facd7b0bb3e866cc756383df9547fce98db6674d5d55affcb1e3"
     }
   ],
-  "xlsxSha256": "4fe3318f56ca7b711b523770ecf0e5d8c175574b6a5623a9d2e613d0ea8b360a"
+  "xlsxSha256": "23cfda9e44246e86267721607889f3ff0e55c72c1f3f74a6453a2c768080448f"
 }

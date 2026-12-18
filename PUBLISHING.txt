@@ -5,7 +5,8 @@ sitemap.xml і robots.txt генеруються автоматично під �
 та повторно під час збірки GitHub Pages. Спільний генератор: scripts/search-index.cjs.
 До sitemap входять усі HTML-сторінки з публічного набору збірки, крім службових
 google*.html. index.html представлено адресою https://xmas-film.github.io/;
-оригінальна адреса SI_GitHub_Xmas_collection_page.html також збережена в sitemap.
+Дублікати index.html і SI_GitHub_Xmas_collection_page.html мають canonical на корінь,
+залишаються доступними, але не дублюються в sitemap. Додано catalogue.html з усіма описами.
 Окремих сторінок фільмів немає; фільтри й фрагменти URL не створюють нових сторінок.
 robots.txt дозволяє сканування та посилається на https://xmas-film.github.io/sitemap.xml.
 Не видаляти google6e52af575685c05e.html: локальний експорт не керує цим файлом,
@@ -29,11 +30,16 @@ Environment github-pages має дозволяти публікацію з main,
 Після Commit і Push перевірити успішний запуск workflow та адресу у deployment.
 
 Оригінал: SI_GitHub_Xmas_collection_page.html. Редагувати саме його.
-scripts/build-pages.mjs створює _site/index.html як точну побайтову копію оригіналу під час кожної публікації.
+scripts/build-pages.mjs додає SEO-метадані й створює _site/index.html та копію оригінальної адреси з однаковим вмістом.
+Статична catalogue.html завжди генерується з актуального data/catalog.json.
 Оригінал також потрапляє на сайт. Перенаправлень та iframe у механізмі публікації немає.
 Ресурси assets/, data/, HTML, CSS, JS та XLSX зберігають структуру шляхів.
 Локальна перевірка: node scripts/build-pages.mjs. _site/ не комітиться.
 Не вмикати одночасно стару публікацію з гілки або інший workflow Pages.
+Після збірки: python scripts/optimize-images.py; node scripts/validate-seo.mjs.
+Потрібні Python 3.12+ та Pillow==12.0.0; workflow встановлює їх автоматично.
+BingSiteAuth.xml у корені копіюється без змін, якщо його додасть власник.
+Актуальний SEO-аудит і дії власника: SEO_REPORT.md.
 
 Перевірка 2026-12-07:
 45 унікальних локальних посилань на ресурси, постери, базу та файли маніфесту існують; перевірено регістр імен.
