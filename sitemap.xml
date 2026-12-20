@@ -2,4 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://xmas-film.github.io/</loc></url>
   <url><loc>https://xmas-film.github.io/catalogue.html</loc></url>
+  <url><loc>https://xmas-film.github.io/en/</loc></url>
+  <url><loc>https://xmas-film.github.io/en/catalogue.html</loc></url>
+  <url><loc>https://xmas-film.github.io/en/privacy.html</loc></url>
+  <url><loc>https://xmas-film.github.io/pl/</loc></url>
+  <url><loc>https://xmas-film.github.io/pl/catalogue.html</loc></url>
+  <url><loc>https://xmas-film.github.io/pl/privacy.html</loc></url>
+  <url><loc>https://xmas-film.github.io/privacy.html</loc></url>
 </urlset>

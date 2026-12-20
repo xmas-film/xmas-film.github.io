@@ -1,3 +1,23 @@
+GA4 (20 грудня 2026):
+Measurement ID: G-CQP924J227. Код лише у публічній папці; production hostname guard не дозволяє роботу на localhost чи file://.
+Публічні scripts/seo.cjs та scripts/multilingual.cjs зберігають bootstrap у HTML після експорту з Excel. scripts/build-pages.mjs повторно перевіряє всі HTML перед deploy.
+Google tag завантажується тільки після згоди. Відмова/відкликання — «Налаштування cookies» у футері.
+Політика: /privacy.html, /pl/privacy.html, /en/privacy.html.
+Перевірка: node --test scripts/analytics.test.cjs; повна інструкція: ANALYTICS_SETUP.md.
+
+Мовна індексація (20 грудня 2026):
+Корінь — українська; /pl/ — польська; /en/ — англійська.
+Повні статичні описи: /catalogue.html, /pl/catalogue.html, /en/catalogue.html.
+Збірка генерує сторінки зі спільної data/catalog.json; окремих баз і копій постерів немає.
+Спільні тексти інтерфейсу: public-languages.js; генератор мовних сторінок: scripts/multilingual.cjs.
+Мовний перемикач має звичайні посилання, а з JavaScript змінює URL без скидання фільтрів.
+Мова URL має пріоритет над збереженою мовою браузера.
+Після deploy автоматично виконується scripts/notify-indexnow.mjs (Bing IndexNow).
+Токен з scripts/indexnow-config.cjs публікується збіркою у файлі {key}.txt в корені.
+Ручна перевірка без надсилання: node scripts/notify-indexnow.mjs --dry-run.
+Для повторного сповіщення можна вручну запустити workflow Pages; надсилання виконується тільки після перевірки опублікованих сторінок.
+Перевірки: node --test scripts/search-index.test.cjs scripts/multilingual.test.cjs.
+
 Публікація https://xmas-film.github.io/
 
 Індексація Google (2026-12-17):

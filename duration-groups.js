@@ -1,0 +1,6 @@
+(function(root){'use strict';
+function key(film){const minutes=Number(film.duration);return Number.isFinite(minutes)&&minutes>0?Math.ceil(minutes/30)-1:null;}
+function label(bucket,lang='uk'){const words={uk:{first:'До 30 хв',half:'30 хв – 1 година',hours:'години',unknown:'Тривалість не вказана'},pl:{first:'Do 30 min',half:'30 min – 1 godzina',hours:'godz.',unknown:'Nie podano czasu trwania'},en:{first:'Up to 30 min',half:'30 min – 1 hour',hours:'hours',unknown:'Duration not specified'}}[lang]||{first:'До 30 хв',half:'30 хв – 1 година',hours:'години',unknown:'Тривалість не вказана'};if(bucket===null)return words.unknown;if(bucket===0)return words.first;if(bucket===1)return words.half;const number=n=>String(n).replace('.',lang==='en'?'.':',');return number(bucket/2)+'–'+number((bucket+1)/2)+' '+words.hours;}
+function group(films){const groups=new Map();for(const film of films){const bucket=key(film);if(!groups.has(bucket))groups.set(bucket,[]);groups.get(bucket).push(film);}return [...groups].sort(([a],[b])=>a===null?1:b===null?-1:a-b).map(([bucket,films])=>({bucket,films}));}
+const api={key,label,group};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.XMAS_DURATION_GROUPS=api;
+})(typeof globalThis==='undefined'?this:globalThis);

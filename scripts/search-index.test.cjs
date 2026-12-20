@@ -6,13 +6,15 @@ const path = require('node:path');
 const { promisify } = require('node:util');
 const execFile = promisify(require('node:child_process').execFile);
 const { searchFiles, verification } = require('./search-index.cjs');
-const seo = require('./seo.cjs');
+const seo = require('./multilingual.cjs');
 const vm = require('node:vm');
 
 test('build discovers pages, preserves verification and fails safely when it is missing', async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'xmas-search-'));
   try {
     await fs.cp(__dirname, path.join(root, 'scripts'), { recursive: true });
+    await fs.copyFile(path.join(__dirname,'../public-languages.js'),path.join(root,'public-languages.js'));
+    for(const file of ['public-analytics.js','public-analytics.css'])await fs.copyFile(path.join(__dirname,'..',file),path.join(root,file));
     await fs.mkdir(path.join(root, 'data'));
     await fs.mkdir(path.join(root, 'private'));
     const html = '<!doctype html><html lang="uk"><head><title>Catalogue</title><meta name="google-site-verification" content="keep-this"></head><body><h1>Catalogue</h1><footer></footer></body></html>';
@@ -28,7 +30,7 @@ test('build discovers pages, preserves verification and fails safely when it is 
     await build();
     const out = path.join(root, '_site');
     const sitemap = await fs.readFile(path.join(out, 'sitemap.xml'), 'utf8');
-    assert.equal((sitemap.match(/<loc>/g) || []).length, 3);
+    assert.equal((sitemap.match(/<loc>/g) || []).length, 10);
     assert.ok(sitemap.includes('<loc>https://xmas-film.github.io/</loc>'));
     assert.ok(sitemap.includes('/about.html</loc>'));
     assert.ok(sitemap.includes('/catalogue.html</loc>'));
@@ -65,9 +67,9 @@ test('poster preview delivery keeps full-size details and supports missing deriv
   const imageFunction=source.slice(source.indexOf('function image(f,'),source.indexOf('function imageFallback('));
   const context={window:{XMAS_POSTER_PREVIEWS:{'assets/poster.webp':[{src:'assets/small.webp',width:240}]}},safeImage:s=>s,esc:s=>s,title:f=>f.titleUK,language:()=> 'uk',isNew:()=>false,t:()=>'',result:null};
   const run=detail=>vm.runInNewContext(imageFunction+';image({titleUK:"Test",aiPosterPath:"assets/poster.webp"},'+detail+')',context);
-  assert.ok(run(false).includes('src="assets/small.webp"'));
-  assert.ok(run(true).includes('src="assets/poster.webp"'));
+  assert.ok(run(false).includes('src="/assets/small.webp"'));
+  assert.ok(run(true).includes('src="/assets/poster.webp"'));
   assert.ok(!run(true).includes('srcset='));
   context.window.XMAS_POSTER_PREVIEWS={};
-  assert.ok(run(false).includes('src="assets/poster.webp"'));
+  assert.ok(run(false).includes('src="/assets/poster.webp"'));
 });

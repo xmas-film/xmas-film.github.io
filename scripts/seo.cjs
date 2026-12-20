@@ -35,7 +35,12 @@ function homeSchema() {
     {'@type':'CollectionPage','@id':origin+'#webpage',url:origin,name:title,description,inLanguage:'uk',isPartOf:{'@id':origin+'#website'},hasPart:{'@id':origin+'catalogue.html#webpage'}},
   ]};
 }
-function updateHome(html) {
+function updateHome(html, catalog = {}) {
+  if(catalog.updatedAt && Number.isFinite(Date.parse(catalog.updatedAt))){
+    const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Warsaw',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(catalog.updatedAt));
+    html=html.replace(/(<time id="public-build-date" datetime=")[^"]*(">)[^<]*(<\/time>)/,(_,a,b,c)=>a+date+b+date.split('-').reverse().join('.')+c);
+  }
+  if(catalog.siteVersion)html=html.replace(/(<span data-public-version>)[^<]*(<\/span>)/,(_,a,b)=>a+'V'+escape(catalog.siteVersion)+b).replace(/(X-MAS COLLECTION · V)[\d.]+/g,'$1'+catalog.siteVersion);
   // Only owned SEO blocks are replaced; ownership verification tags remain untouched.
   html = html.replace(/<!-- SEO:HEAD -->[\s\S]*?<!-- \/SEO:HEAD -->\s*/g, '');
   html = html.replace(/<title>[\s\S]*?<\/title>/i, '').replace(/<meta\b(?=[^>]*\bname=["']description["'])[^>]*>/i, '');
@@ -78,4 +83,5 @@ ${metadata(pageTitle,pageDescription,url)}
 <nav aria-label="Фільми за роками">${[...groups.keys()].map(year=>`<a href="#${yearAnchor(year)}">${escape(year)}</a>`).join(' · ')}</nav>
 ${sections}<footer><a href="/">Пошук, фільтри та голосування в інтерактивному каталозі</a> · <a href="#top">Угору</a></footer></main></body></html>\n`;
 }
-module.exports = {title,description,updateHome,catalogueHTML,filmAnchor};
+const analytics=require('./public-analytics.cjs');
+module.exports = {title,description,updateHome:(...args)=>analytics.decorate(updateHome(...args),'uk'),catalogueHTML:(...args)=>analytics.decorate(catalogueHTML(...args),'uk'),filmAnchor};
