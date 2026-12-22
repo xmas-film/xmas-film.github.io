@@ -1,0 +1,10 @@
+/* A normal-flow sibling of Filters; never part of its sticky container. */
+.beyond-movies{display:none;position:static;margin-top:7px;padding:10px;min-width:0}
+html[lang="en"] .beyond-movies{display:block}
+.sidebar .beyond-movies h2{margin:0 0 8px;font-size:13px;letter-spacing:.3px}
+.beyond-movies nav{display:grid;gap:7px}
+.beyond-movies a{display:block;border:1px solid var(--line);border-radius:5px;padding:8px;color:var(--gold-soft);font:12px/1.45 "Segoe UI",Arial,sans-serif;text-decoration:none;overflow-wrap:anywhere}
+.beyond-movies a:hover{background:#ffffff08;border-color:#706337}
+.beyond-movies a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.beyond-movies p{margin:9px 0 0;color:var(--muted);font:italic 10px/1.5 "Segoe UI",Arial,sans-serif}
+@media(max-width:700px){.beyond-movies{order:3;margin-top:0;width:100%;box-sizing:border-box}.beyond-movies a{min-height:44px;box-sizing:border-box;display:flex;align-items:center}}

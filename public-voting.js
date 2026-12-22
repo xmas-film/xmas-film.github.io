@@ -27,7 +27,7 @@ async function change(kind,id){if(busy)return;if(!client){message('setup');retur
  // Re-read this account's choices before toggling, including changes in other tabs.
  adoptOwn(await rpc('my_vote_state'));
  if(kind==='author'){const [r]=await rpc('set_author_like',{p_voted:!authorMine});authorCount=Number(r.votes);authorMine=r.voted;document.dispatchEvent(new CustomEvent('xmas:vote-saved',{detail:{kind:'author',voted:r.voted}}));}
- else{const [r]=await rpc('set_film_vote',{p_film_id:id,p_voted:!mine.has(id)});counts.set(id,Number(r.votes));r.voted?mine.add(id):mine.delete(id);document.dispatchEvent(new CustomEvent('xmas:vote-saved',{detail:{kind:'film',voted:r.voted}}));}message('');
+ else{const [r]=await rpc('set_film_vote',{p_film_id:id,p_voted:!mine.has(id)});counts.set(id,Number(r.votes));r.voted?mine.add(id):mine.delete(id);document.dispatchEvent(new CustomEvent('xmas:vote-saved',{detail:{kind:'film',voted:r.voted,filmId:id}}));}message('');
  }catch(e){if(e.message!=='cancelled')message(String(e.message).includes('vote_rate_limit')?'limit':'failed');}finally{busy=false;emit();}}
 window.XMAS_VOTES={count:id=>ready?(counts.get(id)??0):null,mine:id=>mine.has(id),authorCount:()=>ready?authorCount:null,authorMine:()=>authorMine,busy:()=>busy,toggle:id=>change('film',id),toggleAuthor:()=>change('author'),refresh};
 document.addEventListener('xmas:public-language',()=>{if(status.dataset.message)message(status.dataset.message);});

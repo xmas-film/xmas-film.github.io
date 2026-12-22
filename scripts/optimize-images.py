@@ -1,7 +1,12 @@
-"""Generate display-size WebP posters in _site; originals are never modified."""
+"""CI-only poster derivatives; never create a second local site folder."""
 import hashlib
+import html
 import json
+import re
 from pathlib import Path
+import os
+if os.environ.get('GITHUB_ACTIONS') != 'true':
+    raise SystemExit('This step runs only on GitHub Actions. Local files already form the public site.')
 from PIL import Image, ImageOps
 
 root = Path(__file__).resolve().parent.parent
@@ -9,7 +14,7 @@ site = root / '_site'
 if not (site / 'data/catalog.json').is_file():
     raise SystemExit('Build _site first with node scripts/build-pages.mjs')
 catalog = json.loads((site / 'data/catalog.json').read_text(encoding='utf-8'))
-paths = {'assets/placeholders/ai-default.png', 'assets/placeholders/netflix-placeholder.png'}
+paths = {'assets/placeholders/ai-default.webp', 'assets/placeholders/netflix-placeholder.webp'}
 for film in catalog['films']:
     paths.update(film.get(k) for k in ('aiPosterPath', 'placeholderPosterPath', 'posterPath') if film.get(k))
 out = site / 'assets/poster-previews'
@@ -35,4 +40,22 @@ for name in sorted(paths):
         original_bytes += source.stat().st_size
         preview_bytes += (out / f'{key}-240.webp').stat().st_size
 (site / 'data/poster-previews.js').write_text('window.XMAS_POSTER_PREVIEWS=' + json.dumps(manifest, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
-print(json.dumps({'posters':len(manifest), 'originalBytes':original_bytes, 'preview240Bytes':preview_bytes}))
+# New static collection pages reuse the same derivatives as the interactive cards.
+# Leave source HTML and original posters untouched; rewrite only generated _site.
+collection_pages = 0
+for page in site.rglob('index.html'):
+    if 'collections' not in page.relative_to(site).parts:
+        continue
+    prefix = '../' * len(page.relative_to(site).parent.parts)
+    def use_preview(match):
+        variants = manifest.get(html.unescape(match.group(1)))
+        if not variants:
+            return match.group(0)
+        srcset = ', '.join(prefix + item['src'] + ' ' + str(item['width']) + 'w' for item in variants)
+        return '<img src="' + prefix + variants[0]['src'] + '" srcset="' + srcset + '" sizes="120px"'
+    current = page.read_text(encoding='utf-8')
+    updated = re.sub(r'<img src="(?:/|(?:\.\./)*)([^\"]+)"', use_preview, current)
+    if updated != current:
+        page.write_text(updated, encoding='utf-8')
+        collection_pages += 1
+print(json.dumps({'posters':len(manifest), 'originalBytes':original_bytes, 'preview240Bytes':preview_bytes, 'optimizedCollectionPages':collection_pages}))

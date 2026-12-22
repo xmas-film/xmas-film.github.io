@@ -1,0 +1,9 @@
+/* Desktop: retain the existing search island while scrolling the catalogue. */
+@media(min-width:761px){.catalog-controls{position:sticky!important;top:16px!important;z-index:45}.search-panel{position:sticky!important;top:10px!important;z-index:45}}
+.quick-search{display:none}
+@media(max-width:760px){
+ .catalog-controls,.search-panel{position:static!important;top:auto!important;scroll-margin-top:12px}
+ .scroll-controls .quick-search{position:absolute;right:calc(100% + 8px);bottom:0;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:44px;height:44px;padding:10px;border:1px solid #d8b86caa;border-radius:50%;background:#163b35;color:#e5bf55;box-shadow:0 3px 14px #0006;cursor:pointer}
+ .quick-search svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+ .quick-search:focus-visible{outline:2px solid #e5bf55;outline-offset:3px}
+}

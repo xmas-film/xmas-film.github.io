@@ -1,7 +1,7 @@
 /* Public GA4 only. Basic consent mode: no Google script or measurement before opt-in. */
 (()=>{'use strict';
 if(location.protocol!=='https:'||location.hostname!=='xmas-film.github.io'||window.XMAS_ANALYTICS)return;
-const ID='G-CQP924J227',KEY='xmas-analytics-consent',VERSION=1,TTL=180*86400000;
+const ID='G-GQP924J227',KEY='xmas-analytics-consent',VERSION=2,TTL=180*86400000;
 const denied={analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
 const texts={
  uk:{title:'Аналітичні cookies',body:'З вашої згоди Google Analytics вимірюватиме відвідування й використання каталогу. Google отримуватиме технічні дані та псевдонімний cookie-ідентифікатор; можлива обробка у США. Рекламну персоналізацію вимкнено. Без згоди аналітика не завантажується. Вибір діє 180 днів; змінити його можна будь-коли.',accept:'Дозволити аналітику',reject:'Відхилити',withdraw:'Відкликати згоду',settings:'Налаштування cookies',privacy:'Конфіденційність',close:'Закрити',session:'Браузер не дозволяє зберегти вибір. Згода діятиме лише на цій сторінці.'},
@@ -10,9 +10,11 @@ const texts={
 };
 const lang=()=>['uk','pl','en'].includes(document.documentElement.lang)?document.documentElement.lang:'uk';
 const pathFor=()=>lang()==='uk'?'/':'/'+lang()+'/';
-const cleanURL=()=>{let p=location.pathname;if(['/index.html','/SI_GitHub_Xmas_collection_page.html'].includes(p))p='/';if(!/^(?:\/(?:pl|en))?\/(?:index\.html|catalogue\.html|privacy\.html)?$/.test(p))p='/';return 'https://xmas-film.github.io'+p;};
+const cleanURL=()=>{try{const u=new URL(document.querySelector('link[rel=canonical]')?.href||location.href);if(u.origin==='https://xmas-film.github.io')return u.origin+u.pathname;}catch{}return 'https://xmas-film.github.io/';};
+const campaign=()=>{const q=new URLSearchParams(location.search),out={};const source=q.get('utm_source'),medium=q.get('utm_medium'),name=q.get('utm_campaign');if(['telegram','facebook','threads','telegraph','editorial','directory','google','bing','github','reddit','wykop','hejto','drukarnia','liroom','newsletter'].includes(source))out.campaign_source=source;if(['social','referral','organic','email'].includes(medium))out.campaign_medium=medium;if(/^xmas[_-]20[0-9]{2}$/.test(name||''))out.campaign_name=name;return out;};
 const safeReferrer=()=>{try{const u=new URL(document.referrer);return ['http:','https:'].includes(u.protocol)?u.origin+'/':'';}catch{return '';}};
 let choice=null,memoryChoice=null,active=false,configured=false,loaded=false,panel=null,searchTimer,expiryTimer,lastSearch='',lastLanguage=lang();
+window['ga-disable-G-CQP924J227']=true;
 window['ga-disable-'+ID]=true;
 function readChoice(){
  let saved;try{saved=JSON.parse(localStorage.getItem(KEY));}catch{saved=memoryChoice;}
@@ -26,7 +28,7 @@ function removeCookies(){
  for(const name of names)for(const p of paths)for(const domain of ['',location.hostname,'.'+location.hostname])document.cookie=name+'=; Max-Age=0; Path='+p+'; SameSite=Lax; Secure'+(domain?'; Domain='+domain:'');
 }
 function stop(){
- active=false;window['ga-disable-'+ID]=true;clearTimeout(searchTimer);clearTimeout(expiryTimer);lastSearch='';removeCookies();
+ active=false;stopArticles();window['ga-disable-'+ID]=true;clearTimeout(searchTimer);clearTimeout(expiryTimer);lastSearch='';removeCookies();
  // Do not call consent-update on withdrawal: basic mode must not send denied-state pings.
  // Empty any commands awaiting a slow/blocked tag, so old interactions cannot replay.
  if(!loaded&&Array.isArray(window.dataLayer)){window.dataLayer.length=0;configured=false;}
@@ -38,15 +40,17 @@ function hasConsent(){
 }
 function armExpiry(){clearTimeout(expiryTimer);if(!choice)return;expiryTimer=setTimeout(()=>{if(!readChoice()){choice=null;stop();render(true);}else armExpiry();},Math.min(Math.max(1,choice.at+TTL-Date.now()),2147483647));}
 function gtag(){window.dataLayer.push(arguments);}
-function context(){return {site_language:lang(),language:lang(),page_location:cleanURL(),page_title:document.title,page_referrer:safeReferrer()};}
+function context(){return {...campaign(),site_language:lang(),language:lang(),page_location:cleanURL(),page_title:document.title,page_referrer:safeReferrer()};}
 function start(){
  if(active)return;
- active=true;window['ga-disable-'+ID]=false;armExpiry();
+ active=true;window['ga-disable-'+ID]=false;armExpiry();observeArticles();
  if(configured)return;
  configured=true;window.dataLayer=window.dataLayer||[];window.gtag=gtag;
  gtag('consent','default',denied);
- gtag('set',{allow_google_signals:false,allow_ad_personalization_signals:false,ads_data_redaction:true,url_passthrough:false});
+ gtag('set',{allow_google_signals:false,allow_ad_personalization_signals:false,ads_data_redaction:true,url_passthrough:false,allow_enhanced_conversions:false,cookie_domain:'xmas-film.github.io',cookie_path:'/',cookie_expires:TTL/1000,cookie_update:false,cookie_flags:'SameSite=Lax;Secure'});
  gtag('consent','update',{...denied,analytics_storage:'granted'});
+ gtag('set','user_data',null);
+ gtag('set',context());
  gtag('js',new Date());
  // One configuration per document, no manual page_view or history wrappers.
  // GA's normal page views and catalogue_* interaction reports remain separate.
@@ -87,7 +91,7 @@ document.addEventListener('click',e=>{
 },true);
 document.addEventListener('auxclick',e=>{if(e.button!==1)return;const link=e.target.closest('a[href]');if(!link)return;try{const u=new URL(link.href);if(u.protocol==='https:'&&u.hostname!==location.hostname)event('catalogue_outbound',{link_domain:u.hostname,link_type:u.hostname.endsWith('imdb.com')?'imdb':u.hostname.endsWith('youtube.com')?'youtube':'other'});}catch{}},true);
 document.addEventListener('change',e=>{
- const el=e.target;if(el.matches('#filters select')&&['decade','year','recommendation','type','country','status','genre','duration','holiday'].includes(el.name)){
+ const el=e.target;if(el.matches('#filters select')&&['decade','year','recommendation','type','country','status','genre','duration','holiday','thematic'].includes(el.name)){
   const selected=[...el.selectedOptions].filter(o=>o.value);event('catalogue_filter',{filter_name:el.name,selected_count:selected.length});
  }
  if(el.matches('#vote-sort'))event('catalogue_sort',{sort_order:['catalog','year-desc','year-asc','recommendation','title','popular','duration-asc'].includes(el.value)?el.value:'other'});
@@ -101,8 +105,13 @@ document.addEventListener('input',e=>{
 document.addEventListener('xmas:public-language',()=>{
  const next=lang();if(next!==lastLanguage){const previous=lastLanguage;lastLanguage=next;if(hasConsent()){gtag('set',context());event('catalogue_language',{previous_language:previous});}render(Boolean(panel)||!choice);}
 });
-document.addEventListener('xmas:vote-saved',e=>{const d=e.detail;if(!d||!['film','author'].includes(d.kind)||typeof d.voted!=='boolean')return;event('catalogue_vote',{vote_target:d.kind,vote_action:d.voted?'add':'remove'});});
+const filmById=id=>window.XMAS_PUBLIC_CATALOG?.films?.find(f=>f.id===id);
+document.addEventListener('xmas:film-opened',e=>{const film=filmById(e.detail?.filmId);if(film)event('catalogue_film_view',{film_id:film.id,film_year:film.year||0,film_type:film.type||'unknown',view_context:'details'});});
+let articleObserver=null;const articleTimers=new Map(),articleSeen=new Set();
+function stopArticles(){articleObserver?.disconnect();articleObserver=null;for(const timer of articleTimers.values())clearTimeout(timer);articleTimers.clear();}
+function observeArticles(){if(!active||articleObserver||!window.IntersectionObserver)return;articleObserver=new IntersectionObserver(entries=>{for(const entry of entries){const el=entry.target,id=decodeURIComponent(el.id.slice(5));if(!entry.isIntersecting||entry.intersectionRatio<0.5){clearTimeout(articleTimers.get(id));articleTimers.delete(id);continue;}if(articleSeen.has(id)||articleTimers.has(id)||!/^(?:[0-9]{3}_[0-9]{2,3}|local-[a-f0-9-]{36})$/.test(id))continue;articleTimers.set(id,setTimeout(()=>{articleTimers.delete(id);if(!hasConsent())return;articleSeen.add(id);event('catalogue_film_view',{film_id:id,view_context:'static_article'});},1000));}},{threshold:0.5});document.querySelectorAll('article[id^="film-"]').forEach(el=>articleObserver.observe(el));}
+document.addEventListener('xmas:vote-saved',e=>{const d=e.detail;if(!d||!['film','author'].includes(d.kind)||typeof d.voted!=='boolean')return;event('catalogue_vote',{vote_target:d.kind,vote_action:d.voted?'add':'remove',...(d.kind==='film'&&filmById(d.filmId)?{film_id:d.filmId}:{})});});
 window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null){memoryChoice=null;sync();}});
-window.addEventListener('pageshow',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync();});
+window.addEventListener('pageshow',sync);document.addEventListener('visibilitychange',()=>{if(document.hidden)stopArticles();else{sync();observeArticles();}});
 sync();
 })();

@@ -10,7 +10,7 @@ export function payloadFromSitemap(xml){
  return {host:config.host,key:config.key,keyLocation:`https://${config.host}/${config.key}.txt`,urlList};
 }
 export async function notify({dryRun=false,sitemapXML,fetcher=fetch,sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms))}={}){
- const sitemap=sitemapXML??await fs.readFile(path.join(root,'_site/sitemap.xml'),'utf8');
+ const sitemap=sitemapXML??await fs.readFile(path.join(process.env.GITHUB_ACTIONS==='true'?path.join(root,'_site'):root,'sitemap.xml'),'utf8');
  const payload=payloadFromSitemap(sitemap);
  if(dryRun){console.log(JSON.stringify({dryRun:true,endpoint:config.endpoint,...payload},null,2));return;}
  // GitHub Pages CDN propagation can lag behind a successful deployment.

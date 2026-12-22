@@ -3,21 +3,15 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const seo=require('./multilingual.cjs');
 const config=require('../public-languages.js');
-test('localized HTML exposes translated descriptions without JavaScript and keeps reciprocal alternates',()=>{
- const catalog={films:[{id:'one',titleUK:'Сам удома',titlePL:'Kevin sam w domu',titleEN:'Home Alone',originalTitle:'Home Alone',year:1990,synopsis:'Український опис',synopsisPL:'Polski opis <test>',synopsisEN:'English plot & summary',christmasReason:'Святкова історія',christmasReasonPL:'Świąteczna historia',christmasReasonEN:'A Christmas story'}]};
- const source='<html lang="uk"><head><title>Old</title></head><body><h1 data-i18n="myChristmas">Старий текст</h1><footer></footer></body></html>';
+test('localized home pages retain reciprocal alternates; retired full catalogue only redirects',()=>{
+ const source='<html lang="uk"><head><title>Old</title></head><body><h1 data-i18n="myChristmas">Старий текст</h1><footer><p><a data-seo-catalogue href="catalogue.html">Old</a></p><details class="thematic-directory"><summary>Old</summary></details></footer></body></html>';
  for(const lang of ['uk','pl','en']){
-  const home=seo.updateHome(source,catalog,lang),full=seo.catalogueHTML(catalog,lang);
-  assert.equal(seo.updateHome(home,catalog,lang),home,'idempotent home generation');
-  assert.ok(home.includes('<html lang="'+lang+'"'));
-  assert.ok(home.includes(config.titles[lang]));
-  for(const kind of ['home','catalogue']){
-   const html=kind==='home'?home:full;
-   assert.ok(html.includes('rel="canonical" href="'+seo.urlFor(lang,kind)+'"'));
-   for(const code of ['uk','pl','en'])assert.ok(html.includes('hreflang="'+code+'" href="'+seo.urlFor(code,kind)+'"'));
-  }
-  assert.ok(full.includes(lang==='uk'?'Український опис':lang==='pl'?'Polski opis &lt;test&gt;':'English plot &amp; summary'));
-  if(lang!=='uk')assert.ok(!full.includes('Український опис'));
+  const home=seo.updateHome(source,{films:[]},lang),redirect=seo.legacyCatalogueHTML(lang);
+  assert.equal(seo.updateHome(home,{films:[]},lang),home);
+  assert(home.includes('<html lang="'+lang+'"'));assert(home.includes(config.titles[lang]));
+  for(const code of ['uk','pl','en'])assert(home.includes('hreflang="'+code+'" href="'+seo.urlFor(code)+'"'));
+  assert(!home.includes('data-seo-catalogue'));assert(!home.includes('thematic-directory'));
+  assert(redirect.includes('http-equiv="refresh" content="0;url=./"'));assert(redirect.includes('rel="canonical" href="'+seo.urlFor(lang)+'"'));assert(!redirect.includes('<article'));assert(!redirect.includes('public-analytics.js'));
  }
 });
 test('URL chooses language independently of a saved browser preference',()=>{

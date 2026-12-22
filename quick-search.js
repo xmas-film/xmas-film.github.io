@@ -1,0 +1,8 @@
+/* One shortcut to the existing search; no cloned controls or extra search events. */
+(()=>{'use strict';const input=document.querySelector('#search'),panel=document.querySelector('.catalog-controls,.search-panel'),controls=document.querySelector('.scroll-controls');if(!input||!panel||!controls||document.getElementById('quick-search'))return;
+if(!panel.id)panel.id='catalog-search-island';const button=document.createElement('button');button.type='button';button.id='quick-search';button.className='quick-search';button.setAttribute('aria-controls',panel.id);button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';controls.append(button);
+function label(){const text=({uk:'До пошуку',pl:'Przejdź do wyszukiwania',en:'Open search'})[document.documentElement.lang]||'Open search';button.title=text;button.setAttribute('aria-label',text);}document.addEventListener('xmas:language',label);document.addEventListener('xmas:public-language',label);label();
+button.addEventListener('click',()=>{panel.scrollIntoView({block:'start',behavior:'instant'});input.focus({preventScroll:true});});
+// The local legend uses the browser's top layer. Keep the shortcut clear of it.
+const legend=document.getElementById('guide-corner');if(legend){function place(){button.style.bottom='';if(!matchMedia('(max-width:760px)').matches)return;const b=button.getBoundingClientRect(),r=legend.getBoundingClientRect();if(b.width&&r.width&&b.left<r.right&&b.right>r.left&&b.bottom>r.top&&b.top<r.bottom)button.style.bottom=Math.ceil(b.bottom-r.top+8)+'px';}new ResizeObserver(place).observe(legend);window.addEventListener('resize',place);window.visualViewport?.addEventListener('resize',place);place();}
+})();
