@@ -1,7 +1,7 @@
 /* Public GA4 only. Basic consent mode: no Google script or measurement before opt-in. */
 (()=>{'use strict';
 if(location.protocol!=='https:'||location.hostname!=='xmas-film.github.io'||window.XMAS_ANALYTICS)return;
-const ID='G-GQP924J227',KEY='xmas-analytics-consent',VERSION=2,TTL=180*86400000;
+const ID='G-9SKW482MYY',KEY='xmas-analytics-consent',VERSION=2,TTL=180*86400000;
 const denied={analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
 const texts={
  uk:{title:'Аналітичні cookies',body:'З вашої згоди Google Analytics вимірюватиме відвідування й використання каталогу. Google отримуватиме технічні дані та псевдонімний cookie-ідентифікатор; можлива обробка у США. Рекламну персоналізацію вимкнено. Без згоди аналітика не завантажується. Вибір діє 180 днів; змінити його можна будь-коли.',accept:'Дозволити аналітику',reject:'Відхилити',withdraw:'Відкликати згоду',settings:'Налаштування cookies',privacy:'Конфіденційність',close:'Закрити',session:'Браузер не дозволяє зберегти вибір. Згода діятиме лише на цій сторінці.'},
@@ -15,6 +15,7 @@ const campaign=()=>{const q=new URLSearchParams(location.search),out={};const so
 const safeReferrer=()=>{try{const u=new URL(document.referrer);return ['http:','https:'].includes(u.protocol)?u.origin+'/':'';}catch{return '';}};
 let choice=null,memoryChoice=null,active=false,configured=false,loaded=false,panel=null,searchTimer,expiryTimer,lastSearch='',lastLanguage=lang();
 window['ga-disable-G-CQP924J227']=true;
+window['ga-disable-G-GQP924J227']=true;
 window['ga-disable-'+ID]=true;
 function readChoice(){
  let saved;try{saved=JSON.parse(localStorage.getItem(KEY));}catch{saved=memoryChoice;}
