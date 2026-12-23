@@ -1,4 +1,5 @@
 'use strict';
+const social=require('./social-preview.cjs');
 const origin = 'https://xmas-film.github.io/';
 const title = 'Різдвяні та новорічні фільми — каталог українською';
 const description = 'Каталог різдвяних і новорічних фільмів, мультфільмів та серіалів: українські назви, описи сюжетів, роки виходу, жанри й рекомендації для святкових вечорів.';
@@ -14,18 +15,11 @@ function metadata(pageTitle = title, pageDescription = description, url = origin
 <meta property="og:site_name" content="Різдвяна кіноколекція">
 <meta property="og:title" content="${escape(pageTitle)}">
 <meta property="og:description" content="${escape(pageDescription)}">
-<meta property="og:url" content="${escape(url)}">
-<meta property="og:image" content="${origin}assets/social-preview.jpg">
-<meta property="og:image:secure_url" content="${origin}assets/social-preview.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Затишна різдвяна кімната з українськими святковими прикрасами">
+${social.metadata('uk',url)}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${escape(pageTitle)}">
 <meta name="twitter:description" content="${escape(pageDescription)}">
-<meta name="twitter:image" content="${origin}assets/social-preview.jpg">
-<meta name="twitter:image:alt" content="Затишна різдвяна кімната з українськими святковими прикрасами">`;
+`;
 }
 function homeSchema() {
   return {'@context':'https://schema.org','@graph':[

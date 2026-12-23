@@ -2,6 +2,11 @@
 .beyond-movies{display:none;position:static;margin-top:7px;padding:10px;min-width:0}
 html[lang="en"] .beyond-movies{display:block}
 .sidebar .beyond-movies h2{margin:0 0 8px;font-size:13px;letter-spacing:.3px}
+.beyond-movies .beyond-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.beyond-movies.is-collapsed h2{margin-bottom:0}
+.beyond-movies [hidden]{display:none!important}
+.beyond-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:760px){.beyond-movies .beyond-toggle{min-height:36px}}
 .beyond-movies nav{display:grid;gap:7px}
 .beyond-movies a{display:block;border:1px solid var(--line);border-radius:5px;padding:8px;color:var(--gold-soft);font:12px/1.45 "Segoe UI",Arial,sans-serif;text-decoration:none;overflow-wrap:anywhere}
 .beyond-movies a:hover{background:#ffffff08;border-color:#706337}

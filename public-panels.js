@@ -7,4 +7,14 @@ let collapsed=matchMedia('(max-width:760px)').matches?true:read('xmas-public-leg
 function legend(){const box=document.querySelector('.public-symbol-guide'),title=box?.querySelector('h2');if(!title||title.querySelector('button'))return;const toggle=document.createElement('button');toggle.type='button';toggle.className='legend-toggle';const label=document.createElement('span'),arrow=document.createElement('span');label.textContent=title.textContent;arrow.className='legend-chevron';arrow.setAttribute('aria-hidden','true');toggle.append(label,arrow);title.replaceChildren(toggle);const content=document.createElement('div');content.id='public-legend-content';while(title.nextSibling)content.append(title.nextSibling);box.append(content);toggle.setAttribute('aria-controls',content.id);const render=()=>{content.hidden=collapsed;toggle.setAttribute('aria-expanded',String(!collapsed));arrow.textContent=collapsed?'⌃':'⌄';box.classList.toggle('is-collapsed',collapsed);};toggle.addEventListener('click',()=>{collapsed=!collapsed;save('xmas-public-legend-collapsed',collapsed);render();});render();}
 document.addEventListener('xmas:public-language',legend);legend();
 
+const beyond=document.querySelector('.beyond-movies'),beyondTitle=beyond?.querySelector('h2');
+if(beyondTitle&&!beyondTitle.querySelector('button')){
+ const toggle=document.createElement('button');toggle.type='button';toggle.className='beyond-toggle';toggle.setAttribute('aria-controls','beyond-movies-content');
+ const label=document.createElement('span');label.textContent=beyondTitle.textContent;const arrow=document.createElement('span');arrow.setAttribute('aria-hidden','true');toggle.append(label,arrow);beyondTitle.replaceChildren(toggle);
+ const content=document.createElement('div');content.id='beyond-movies-content';while(beyondTitle.nextSibling)content.append(beyondTitle.nextSibling);beyond.append(content);
+ let open=!matchMedia('(max-width:760px)').matches;
+ const render=()=>{content.hidden=!open;toggle.setAttribute('aria-expanded',String(open));arrow.textContent=open?'⌃':'⌄';beyond.classList.toggle('is-collapsed',!open);};
+ toggle.addEventListener('click',()=>{open=!open;render();});render();
+}
+
 })();

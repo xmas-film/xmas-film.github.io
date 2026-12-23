@@ -6,10 +6,19 @@ import {fileURLToPath} from 'node:url';
 import searchIndex from './search-index.cjs';
 import collections from './collection-pages.cjs';
 import multilingualAudit from './audit-multilingual.cjs';
+import social from './social-preview.cjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const out=process.env.GITHUB_ACTIONS==='true'?path.join(root,'_site'):root,origin='https://xmas-film.github.io/';
 const catalog=JSON.parse(await fs.readFile(path.join(out,'data/catalog.json'),'utf8'));
 const schemas=[];let links=0;
+function verifySocial(html,lang,url){
+ const image=social.image(lang);
+ for(const [key,value] of Object.entries({'og:url':url,'og:image':image.url,'og:image:secure_url':image.url,'og:image:type':image.type,'og:image:width':String(image.width),'og:image:height':String(image.height),'twitter:image':image.url})){
+  const tags=[...html.matchAll(new RegExp('<meta (?:property|name)="'+key+'" content="([^"]+)"','g'))];
+  assert.equal(tags.length,1,url+' '+key+' count');assert.equal(tags[0][1],value,url+' '+key);
+ }
+ assert(image.url.startsWith('https://'));return fs.access(path.join(out,decodeURIComponent(new URL(image.url).pathname).slice(1)));
+}
 for(const name of ['index.html','SI_GitHub_Xmas_collection_page.html','pl/index.html','en/index.html','privacy.html','pl/privacy.html','en/privacy.html']){
  const html=await fs.readFile(path.join(out,name),'utf8');
  assert.equal((html.match(/<h1\b/g)||[]).length,1,name+' needs exactly one H1');
@@ -17,7 +26,14 @@ for(const name of ['index.html','SI_GitHub_Xmas_collection_page.html','pl/index.
  const lang=name.startsWith('pl/')?'pl':name.startsWith('en/')?'en':'uk';
  assert.ok(html.includes('<html lang="'+lang+'"'));
  const privacy=name.endsWith('privacy.html');
+ if(!privacy){
+  const fallback=html.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1]||'';
+  const hrefs=new Set([...fallback.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m=>m[1]));
+  for(const definition of collections.available(catalog))assert(hrefs.has(collections.pagePath(definition.id,lang)),name+' missing static collection link: '+definition.id);
+  assert.equal(hrefs.size,collections.available(catalog).length,name+' static collection count');
+ }
  const pageURL=origin+(lang==='uk'?'':lang+'/')+(privacy?'privacy.html':'');
+ if(!privacy)await verifySocial(html,lang,pageURL);
  assert.ok(html.includes('rel="canonical" href="'+pageURL+'"'),name+' canonical');
  for(const code of ['uk','pl','en','x-default']){
   const alt=origin+(['uk','x-default'].includes(code)?'':code+'/')+(privacy?'privacy.html':'');
@@ -57,6 +73,7 @@ for(const name of collections.files(catalog).keys()){
  assert.equal((html.match(/<article\b/g)||[]).length,definition.films.length,name+' membership count');
  assert(html.includes('<html lang="'+lang+'"'));
  assert(html.includes('rel="canonical" href="'+origin+name.replace(/index\.html$/,'')+'"'));
+ await verifySocial(html,lang,origin+name.replace(/index\.html$/,''));
  for(const code of ['uk','pl','en','x-default'])assert(html.includes('hreflang="'+code+'" href="'+origin+(['uk','x-default'].includes(code)?'':code+'/')+'collections/'+slug+'/"'));
  assert.equal((html.match(/src="(?:[^"<>]*\/)?public-analytics\.js\?/g)||[]).length,1,name+' analytics bootstrap');
  assert(!html.includes('googletagmanager.com'));

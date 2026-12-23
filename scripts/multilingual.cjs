@@ -3,6 +3,7 @@ const base=require('./seo.cjs');
 const collections=require('./collection-pages.cjs');
 const config=require('../public-languages.js');
 const analytics=require('./public-analytics.cjs');
+const social=require('./social-preview.cjs');
 const origin='https://xmas-film.github.io';
 const languages=['uk','pl','en'];
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -25,12 +26,10 @@ function metadata(lang,kind,catalog){
 ${alternates(kind)}
 <meta property="og:type" content="website"><meta property="og:locale" content="${config.locales[lang]}">
 <meta property="og:site_name" content="${escape(w.name)}"><meta property="og:title" content="${escape(title)}">
-<meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${url}">
-<meta property="og:image" content="${origin}/assets/social-preview.jpg"><meta property="og:image:secure_url" content="${origin}/assets/social-preview.jpg">
-<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${escape(w.preview)}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="${escape(description)}">${social.metadata(lang,url)}
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${escape(title)}"><meta name="twitter:description" content="${escape(description)}">
-<meta name="twitter:image" content="${origin}/assets/social-preview.jpg"><meta name="twitter:image:alt" content="${escape(w.preview)}">`;
+`;
 }
 function homeSchema(lang){return {'@context':'https://schema.org','@graph':[
  {'@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:words.uk.name,inLanguage:languages},
@@ -56,7 +55,7 @@ function updateHome(source,catalog={},lang='uk'){
   html=html.replace(new RegExp('(<button type="button" id="scroll-'+['top','bottom'][i]+'"[\\s\\S]*?<span>)[^<]*'),'$1'+escape(w.scroll[i]));
  }
  html=html.replace(/(<div class="grid-switch" aria-label=")[^"]*"/,'$1'+w.columns+'"');
- html=html.replace(/<noscript>[\s\S]*?<\/noscript>/,`<noscript><p class="noscript">${escape(w.nojs)}</p></noscript>`);
+ html=html.replace(/<noscript>[\s\S]*?<\/noscript>/,`<noscript><p class="noscript">${escape(w.nojs)}</p>${collections.navigation(catalog,lang)}</noscript>`);
  if(lang!=='uk')html=html.replace(/(<button data-collection="ukrainian")/,'$1 hidden');
  html=html.replace(/<details class="thematic-directory"[^>]*>[\s\S]*?<\/details>/g,'');
  html=html.replace(/(<span data-thematic-label>)[^<]*(<\/span>)/,(_,a,b)=>a+escape(collections.words[lang].title)+b);
