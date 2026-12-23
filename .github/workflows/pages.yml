@@ -47,6 +47,8 @@ jobs:
         uses: actions/deploy-pages@v4
       - name: Verify published XML and text sitemaps
         run: node scripts/verify-live-sitemaps.mjs
+      - name: Verify published multilingual Open Graph previews
+        run: node scripts/verify-live-social.mjs
       - name: Notify Bing via IndexNow after verified deployment
         continue-on-error: true
         run: node scripts/notify-indexnow.mjs

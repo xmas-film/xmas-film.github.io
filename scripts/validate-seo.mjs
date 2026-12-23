@@ -13,7 +13,7 @@ const catalog=JSON.parse(await fs.readFile(path.join(out,'data/catalog.json'),'u
 const schemas=[];let links=0;
 function verifySocial(html,lang,url){
  const image=social.image(lang);
- for(const [key,value] of Object.entries({'og:url':url,'og:image':image.url,'og:image:secure_url':image.url,'og:image:type':image.type,'og:image:width':String(image.width),'og:image:height':String(image.height),'twitter:image':image.url})){
+ for(const [key,value] of Object.entries({'og:url':url,'og:image':image.url,'og:image:secure_url':image.url,'og:image:type':image.type,'og:image:alt':image.alt,'og:image:width':String(image.width),'og:image:height':String(image.height),'twitter:image':image.url,'twitter:image:alt':image.alt})){
   const tags=[...html.matchAll(new RegExp('<meta (?:property|name)="'+key+'" content="([^"]+)"','g'))];
   assert.equal(tags.length,1,url+' '+key+' count');assert.equal(tags[0][1],value,url+' '+key);
  }
@@ -28,7 +28,7 @@ for(const name of ['index.html','SI_GitHub_Xmas_collection_page.html','pl/index.
  const privacy=name.endsWith('privacy.html');
  if(!privacy){
   const fallback=html.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1]||'';
-  const hrefs=new Set([...fallback.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m=>m[1]));
+  const hrefs=new Set([...fallback.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m=>new URL(m[1],origin+name).pathname));
   for(const definition of collections.available(catalog))assert(hrefs.has(collections.pagePath(definition.id,lang)),name+' missing static collection link: '+definition.id);
   assert.equal(hrefs.size,collections.available(catalog).length,name+' static collection count');
  }

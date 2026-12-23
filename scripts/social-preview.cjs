@@ -1,10 +1,11 @@
 'use strict';
 const origin='https://xmas-film.github.io';
-const filenames={uk:'Ukrainian Christmas Film Collection.webp',pl:'Cozy Christmas Movie Collection Poster.webp',en:'Cozy Christmas Movie Collection Poster.webp'};
+// Content-versioned filenames give social crawlers a new URL after an artwork update.
+const filenames={uk:'uk-christmas-collection-5826b34f6ba02e5a.webp',pl:'cozy-christmas-collection-63b70f9e161ea08f.webp',en:'cozy-christmas-collection-63b70f9e161ea08f.webp'};
 const descriptions={uk:'Українська різдвяна кіноколекція',pl:'Świąteczna kolekcja filmowa',en:'Cozy Christmas Movie Collection'};
 function image(lang='uk'){
  if(!Object.hasOwn(filenames,lang))throw Error('Unsupported social preview language: '+lang);
- return {url:origin+'/assets/Open%20Graph/'+encodeURIComponent(filenames[lang]),width:1672,height:941,type:'image/webp',alt:descriptions[lang]};
+ return {url:origin+'/assets/Open%20Graph/'+encodeURIComponent(filenames[lang]),width:lang==='uk'?1671:1672,height:941,type:'image/webp',alt:descriptions[lang]};
 }
 function metadata(lang,url){
  const preview=image(lang);
