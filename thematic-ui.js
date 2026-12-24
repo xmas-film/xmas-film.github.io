@@ -6,7 +6,7 @@ const field=select.closest('.field')||select.closest('label'),label=field.queryS
 const chosen=()=>[...select.selectedOptions].map(o=>o.value).filter(Boolean);let restoring=false;
 let tools,copy,open;
 const namesBlock=document.createElement('div');namesBlock.id='selected-thematic-titles';namesBlock.setAttribute('aria-live','polite');
-const toolbar=document.querySelector(publicSite?'.search-toolbar':'.catalog-toolbar');toolbar?.after(namesBlock);
+const island=document.querySelector(publicSite?'.search-panel':'.catalog-controls');island?.after(namesBlock);
 function updateNames(){
  const ids=chosen(),defs=C.visible(source(),publicSite),reference=document.querySelector(publicSite?'[data-i18n=shelf]':'#collection-title'),style=reference&&getComputedStyle(reference);
  namesBlock.replaceChildren(...ids.map(id=>defs.find(d=>d.id===id)).filter(Boolean).map(d=>{const h=document.createElement('h2');h.textContent=d.title[lang()];h.style.cssText='margin:12px 0 0;overflow-wrap:anywhere';if(style){h.style.font=style.font;h.style.letterSpacing=style.letterSpacing;h.style.textTransform=style.textTransform;}return h;}));namesBlock.hidden=!namesBlock.children.length;
