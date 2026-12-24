@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "siteVersion": "1.3",
   "version": "12.574",
-  "updatedAt": "2026-12-24T13:36:14.609Z",
+  "updatedAt": "2026-12-24T13:52:38.688Z",
   "count": 808,
   "files": [
     "thematic-collections.js",
@@ -388,7 +388,10 @@
     "data/public-export-manifest.json",
     "collections/collection-57a8f640-5609-4c68-9641-883519c7840a/index.html",
     "pl/collections/collection-57a8f640-5609-4c68-9641-883519c7840a/index.html",
-    "en/collections/collection-57a8f640-5609-4c68-9641-883519c7840a/index.html"
+    "en/collections/collection-57a8f640-5609-4c68-9641-883519c7840a/index.html",
+    "collections/my-top-10-christmas-movies/index.html",
+    "pl/collections/my-top-10-christmas-movies/index.html",
+    "en/collections/my-top-10-christmas-movies/index.html"
   ],
   "records": [
     {
@@ -1533,7 +1536,7 @@
     },
     {
       "id": "019_02",
-      "hash": "8372beb4964a30e558ddca65d82ee3fe276f264e89205a8ed0c9724a83b60ac3"
+      "hash": "c3708aac86b6fae280b2d1baad7d534e9fbc82262234b72ec85d48d0bb0f4d41"
     },
     {
       "id": "019_03",
@@ -1721,7 +1724,7 @@
     },
     {
       "id": "017_08",
-      "hash": "dc8d54443424bf3c92ad1ffb11f320adcec4734e05cfbd0604e933ff2982b9b2"
+      "hash": "2307478f6e82a4515745e55cfedddf55cc475aee3c07415ccb3c2b16e3deb8c4"
     },
     {
       "id": "017_09",
@@ -2049,7 +2052,7 @@
     },
     {
       "id": "990_01",
-      "hash": "b7f648d393f79d3b0e4b1cb42437084ec0c04f207904f359f2fdd4063cb522d9"
+      "hash": "7a32e3331b332f9106fd61bae488e7c5dd2bed13ccd90fea3d58fa231bf160b5"
     },
     {
       "id": "012_04",
@@ -2593,7 +2596,7 @@
     },
     {
       "id": "000_04",
-      "hash": "bba3cc8b444268c3a2f32a491bf02740e70e6b74ed89759b32b4492b20d87ebe"
+      "hash": "332b26801f137de7964e91c6c7f1e94fe574d3932fcfe55c3d2ff1694c6a46f9"
     },
     {
       "id": "000_05",
@@ -2937,7 +2940,7 @@
     },
     {
       "id": "989_01",
-      "hash": "0fa60774b504ed2edcac92aa2a035a3351a03815ad0b2f08ace073e35f6cc443"
+      "hash": "58dd63b4be8aafd1a443d62ee86d819b65642e44bd8ad35e54f1a2f848398987"
     },
     {
       "id": "989_02",
@@ -3053,7 +3056,7 @@
     },
     {
       "id": "983_02",
-      "hash": "f1a9538fa3fe2e0ff152d979d4f18fd84422648bad54af21fe2bcee88a1ffbf7"
+      "hash": "320a8957a274d9627fe038dbc31c34e0e5711c466b72bfb9100c06ed1f458657"
     },
     {
       "id": "983_03",
@@ -3253,7 +3256,7 @@
     },
     {
       "id": "960_01",
-      "hash": "320a6a15550c8976855d09a46fde762370617319d35b4ad5dc30786cceea993b"
+      "hash": "b239629e65ccb460d185c25f62fd8bc03635ce903bb353d0388f99d594b167b5"
     },
     {
       "id": "960_02",
@@ -3333,7 +3336,7 @@
     },
     {
       "id": "947_01",
-      "hash": "28658b3f2ae1a74105b13736ac9fb46fd81d20347767ebcd250319a752edddb4"
+      "hash": "77e4b9f4dfc7a9f5bd769d2ddbacb2713375b900b74f8dba9f456480e870c20d"
     },
     {
       "id": "947_02",
@@ -3353,7 +3356,7 @@
     },
     {
       "id": "946_01",
-      "hash": "fb4dcc827ae909d0046503abc627d87c730091720d18d71a64e874464e247f9e"
+      "hash": "49b17c138d5ed004bf190e006bb85cbb8576387334006ef4c4a618229aa98ecb"
     },
     {
       "id": "946_02",
@@ -3405,7 +3408,7 @@
     },
     {
       "id": "940_01",
-      "hash": "4c8322eac329c74c98d4174b2c49ef6f531f65687c6a663dcdb317d27293c07e"
+      "hash": "9e62ea21c79a6eb13fb2c4856288b6ef59f7fbd21c9f8eac09381a07a79a15d7"
     },
     {
       "id": "940_02",
@@ -3624,5 +3627,5 @@
       "hash": "73513faa4747f5af3d4de92907330d3d3cd30f54636447f659106441a5aebfc4"
     }
   ],
-  "xlsxSha256": "5fbb180c78a78e19ae5b3f0c6fbd41205020d1ce2323a481b0061585314cd158"
+  "xlsxSha256": "b4931fef375aeec94cdb9a4258cc542fd8d27bed17495c5e68bfd0a034c3581e"
 }

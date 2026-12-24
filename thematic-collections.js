@@ -28,20 +28,37 @@ function membership(f,defs){
  const all=defs||context()?.thematicDefinitions;
  return all?all.filter(d=>(d.filmIds||[]).includes(f.id)).map(d=>d.id):split(f.thematicCollections);
 }
-function matches(f,id){return membership(f).includes(id);}
+function resolve(id,defs){return (defs||context()?.thematicDefinitions||[]).find(d=>d.id===id||(d.aliases||[]).includes(id))?.id||id;}
+function matches(f,id){return membership(f).includes(resolve(id));}
+function slug(title){return String(title||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/['’]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,100).replace(/-+$/,'');}
+function prepareDefinitions(input,previous,films){
+ const draft=validateDefinitions(input,films,{allowMissing:true}),old=new Map((previous||[]).map(d=>[d.id,d])),legacy=id=>/^collection-[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(id);
+ const reserved=new Set([...draft.filter(d=>old.has(d.id)&&!legacy(d.id)).map(d=>d.id),...(previous||[]).flatMap(d=>[d.id,...(d.aliases||[])])]);
+ for(const d of draft){
+  if(legacy(d.id)||!old.has(d.id)){
+   const base=slug(d.title.en);if(!base)throw Error('Англійська назва має містити латинські літери або цифри для URL.');
+   let id=base,n=2;while(reserved.has(id))id=base+'-'+n++;reserved.add(id);
+   if(old.has(d.id))d.aliases=[...new Set([...(d.aliases||[]),d.id])];d.id=id;
+  }
+ }
+ return validateDefinitions(draft,films,{allowMissing:true});
+}
 function ordered(films,ids,defs){const positions=new Map();for(const id of ids)for(const filmId of (defs||context()?.thematicDefinitions||[]).find(d=>d.id===id)?.filmIds||[])if(!positions.has(filmId))positions.set(filmId,positions.size);return [...films].sort((a,b)=>(positions.get(a.id)??Infinity)-(positions.get(b.id)??Infinity));}
 function validateDefinitions(input,films,{allowMissing=false}={}){
  if(!Array.isArray(input)||input.length>500)throw Error('Некоректний список добірок (до 500).');
- const seen=new Set(),ids=new Set(films.map(f=>f.id));
+ const seen=new Set(),ids=new Set(films.map(f=>f.id)),addresses=new Set();
  return input.map(d=>{
   if(!d||typeof d.id!=='string'||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(d.id)||d.id.length>120||seen.has(d.id))throw Error('Некоректний або повторний ID добірки.');seen.add(d.id);
-  const out={id:d.id,title:{},description:{},hidden:d.hidden===true,local:d.local!==false,public:d.public!==false,filmIds:[]};
+  const out={id:d.id,title:{},description:{},hidden:d.hidden===true,local:d.local!==false,public:d.public!==false,filmIds:[],...(Array.isArray(d.aliases)&&d.aliases.length?{aliases:[...d.aliases]}:{})};
   for(const lang of ['uk','pl','en'])for(const key of ['title','description']){
    const value=d[key]?.[lang];if(typeof value!=='string'||!value.trim()||value.length>(key==='title'?300:5000))throw Error('Заповніть назву й опис усіма трьома мовами.');
    if(/(?:[a-z]:[\\/]|file:\/\/|\\\\|Posters__3_Only Local|__catalog\/posters)/i.test(value))throw Error('Текст добірки не може містити локальні шляхи.');
    out[key][lang]=value.trim();
   }
   if(!Array.isArray(d.filmIds)||d.filmIds.length>films.length+10000||d.filmIds.some(id=>typeof id!=='string'||!id||id.length>200||(!allowMissing&&!ids.has(id))))throw Error('Невідомий ID фільму. Оновіть редактор.');
+  const aliases=out.aliases||[];
+  if(aliases.length>100||aliases.some(id=>!valid(id))||new Set(aliases).size!==aliases.length)throw Error('Некоректні попередні адреси добірки.');
+  for(const id of [out.id,...aliases]){if(addresses.has(id))throw Error('Адреса добірки вже використовується.');addresses.add(id);}
   out.filmIds=[...new Set(d.filmIds)];return out;
  });
 }
@@ -52,5 +69,5 @@ function ensure(catalogue){
 function project(catalogue){ensure(catalogue);for(const f of catalogue.films){f.thematicCollections=membership(f,catalogue.thematicDefinitions);delete f.collectionInclude;delete f.collectionExclude;}}
 function visible(catalogue,publicSite=false){return(catalogue?.thematicDefinitions||definitions()).filter(d=>!d.hidden&&d[publicSite?'public':'local']!==false);}
 const words={uk:{title:'Тематичні добірки',all:'Усі добірки',copy:'Копіювати посилання',open:'Відкрити сторінку добірки',copied:'Посилання скопійовано'},pl:{title:'Kolekcje tematyczne',all:'Wszystkie kolekcje',copy:'Kopiuj link',open:'Otwórz stronę kolekcji',copied:'Link skopiowany'},en:{title:'Thematic collections',all:'All collections',copy:'Copy link',open:'Open collection page',copied:'Link copied'}};
-const api={definitions,normalize,ordered,membership,matches,words,split,validateDefinitions,ensure,project,visible};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.XMAS_THEMATIC=api;
+const api={definitions,normalize,ordered,slug,resolve,prepareDefinitions,membership,matches,words,split,validateDefinitions,ensure,project,visible};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.XMAS_THEMATIC=api;
 })(typeof globalThis==='undefined'?this:globalThis);

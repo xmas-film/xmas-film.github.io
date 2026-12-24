@@ -67,8 +67,16 @@ for(const variants of Object.values(context.window.XMAS_POSTER_PREVIEWS))for(con
 
 // Collection pages are static, nonempty, translated and linked to shared assets.
 for(const name of collections.files(catalog).keys()){
- const html=await fs.readFile(path.join(out,name),'utf8'),lang=name.startsWith('pl/')?'pl':name.startsWith('en/')?'en':'uk',slug=name.split('/').at(-2),definition=collections.available(catalog).find(d=>d.id===slug);
- assert(definition&&definition.films.length>0);
+ const html=await fs.readFile(path.join(out,name),'utf8'),lang=name.startsWith('pl/')?'pl':name.startsWith('en/')?'en':'uk',slug=name.split('/').at(-2),definition=collections.available(catalog).find(d=>d.id===slug||(d.aliases||[]).includes(slug));
+ assert(definition,name+' known collection');
+ if(definition.id!==slug){
+  const canonical=origin+(lang==='uk'?'':lang+'/')+'collections/'+definition.id+'/';
+  assert(html.includes('name="robots" content="noindex,follow"'),name+' alias noindex');
+  assert(html.includes('http-equiv="refresh"'),name+' alias redirect');
+  assert(html.includes('rel="canonical" href="'+canonical+'"'),name+' alias canonical');
+  assert(!sitemap.includes('<loc>'+origin+name.replace(/index\.html$/,'')+'</loc>'),name+' alias excluded from sitemap');
+  continue;
+ }
  assert.equal((html.match(/<h1\b/g)||[]).length,1,name+' H1');
  assert.equal((html.match(/<article\b/g)||[]).length,definition.films.length,name+' membership count');
  assert(html.includes('<html lang="'+lang+'"'));

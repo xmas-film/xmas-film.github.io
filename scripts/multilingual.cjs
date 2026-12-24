@@ -68,6 +68,7 @@ function updateHome(source,catalog={},lang='uk'){
   html=html.replace(/<time\b[^>]*\bid="(public-build-date|hero-date)"[^>]*>[\s\S]*?<\/time>/g,(_,id)=>'<time id="'+id+'" datetime="'+buildDate.toISOString()+'">'+label+'</time>');
   html=html.replace(/(data\/catalog-data\.js)(?:\?[^"\s]*)?/g,(_,name)=>name+'?rev='+buildDate.getTime());
  }
+ html=html.replace(/((?:multi-filter|thematic-ui|thematic-collections)\.js)\?rev=[^"\s]+/g,(_,name)=>name+'?rev=20261224-slugs-wheel');
  return analytics.decorate(rootAssets(html),lang);
 }
 // Tiny compatibility pages replace the retired full-text catalogue; no GA on redirects.
