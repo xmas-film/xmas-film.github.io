@@ -60,6 +60,7 @@ function updateHome(source,catalog={},lang='uk'){
  html=html.replace(/<details class="thematic-directory"[^>]*>[\s\S]*?<\/details>/g,'');
  html=html.replace(/(<span data-thematic-label>)[^<]*(<\/span>)/,(_,a,b)=>a+escape(collections.words[lang].title)+b);
  html=html.replace(/(<select id="thematic-filter"[^>]*>)[\s\S]*?(<\/select>)/,(_,a,b)=>a+'<option value="">'+escape(collections.words[lang].all)+'</option>'+collections.available(catalog).map(d=>'<option value="'+d.id+'">'+escape(d.title[lang])+' ('+d.films.length+')</option>').join('')+b);
+ html=html.replace(/((?:thematic-collections|thematic-ui|public-catalog)\.js)\?rev=[^"\s]+/g,"$1?rev=20261224-static-collections");
  return analytics.decorate(rootAssets(html),lang);
 }
 // Tiny compatibility pages replace the retired full-text catalogue; no GA on redirects.

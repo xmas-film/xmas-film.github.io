@@ -1,4 +1,4 @@
-/* Shared collection IDs and deterministic rules. Excel is the membership source. */
+/* Static thematic collections; the catalogue and its Excel JSON sheet share one source. */
 (function(root){'use strict';
 const rows=[
 ['best-christmas-movies','Найкращі різдвяні фільми','Najlepsze filmy świąteczne','Best Christmas films','Перевірений різдвяний сюжет, рекомендація ШІ 4–5 та IMDb від 7 за щонайменше 1 000 голосів або улюблене автора.','Potwierdzony motyw Bożego Narodzenia, rekomendacja AI 4–5 i IMDb od 7 przy co najmniej 1000 głosów lub ulubiony film autora.','Confirmed Christmas stories with an AI recommendation of 4–5 and IMDb 7+ from at least 1,000 votes, or an author favourite.'],
@@ -15,35 +15,42 @@ const rows=[
 const split=v=>Array.isArray(v)?v:String(v||'').split(/[;,]/).map(s=>s.trim()).filter(Boolean);
 function definitions(now=new Date()){
  const all=rows.map(r=>({id:r[0],title:{uk:r[1],pl:r[2],en:r[3]},description:{uk:r[4],pl:r[5],en:r[6]}}));
- for(let y=2026;y<=Math.max(2026,now.getFullYear());y++)all.splice(1,0,
+ for(const y of [2026])all.splice(1,0,
  {id:'new-year-'+y+'-'+(y+1),title:{uk:'Новорічні фільми '+y+'–'+(y+1),pl:'Filmy na Nowy Rok '+y+'–'+(y+1),en:'New Year films '+y+'–'+(y+1)},description:{uk:'Підтверджені новорічні сюжети для сезону '+y+'–'+(y+1)+'. Рік у назві — сезон добірки, а не рік випуску.',pl:'Potwierdzone historie noworoczne na sezon '+y+'–'+(y+1)+'. To sezon zestawienia, nie rok produkcji.',en:'Confirmed New Year stories for the '+y+'–'+(y+1)+' season. These are season labels, not release-year restrictions.'}},
  {id:'new-christmas-'+y,title:{uk:'Нові різдвяні фільми '+y+' року',pl:'Nowe filmy świąteczne '+y,en:'New Christmas films of '+y},description:{uk:'Різдвяні прем’єри '+y+' року, наявні у базі. Оцінки можуть бути попередніми.',pl:'Świąteczne premiery z '+y+' roku obecne w bazie. Oceny mogą być wstępne.',en:'Christmas releases from '+y+' in the database. Ratings may be provisional.'}});
  return all;
 }
-function valid(id){return rows.some(r=>r[0]===id)||/^new-christmas-\d{4}$/.test(id)||/^new-year-(\d{4})-(\d{4})$/.test(id)&&Number(id.slice(-4))===Number(id.slice(9,13))+1;}
+function valid(id){return typeof id==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)&&id.length<=120;}
 function normalize(v){const ids=[...new Set(split(v))];if(ids.some(id=>!valid(id)))throw Error('Невідомий ID тематичної добірки.');return ids;}
-function facts(f){const r=(f.ratings||[]).find(r=>String(r.source).toLowerCase()==='imdb');return{score:Number(r?.value??f.imdbScore)||null,votes:Number(r?.votes??f.imdbVotes)||null,rec:Number(f.recommendationLevel)||0,genres:split(f.genres),holiday:String(f.holidayStory||''),reaction:f.personalReaction||f.authorRating,year:Number(f.year),countries:split(f.countries)};}
-function automatic(f,now=new Date()){
- const a=facts(f),christmas=a.holiday.includes('Різдво'),newyear=a.holiday.includes('Новий рік'),festive=christmas||newyear,main=festive&&a.holiday.includes('основа'),bad=a.genres.some(g=>/Жахи|Трилер/.test(g)),out=[];
- if(!festive)return out;
- if(christmas){
- if((a.rec>=4&&a.score>=7&&a.votes>=1000)||['love','Дуже сподобалося'].includes(a.reaction))out.push('best-christmas-movies');
- if(f.type==='animation')out.push('christmas-animation');
- if(a.countries.some(v=>/Україна|Ukraine/i.test(v))||(f.countryCodes||[]).includes('UA'))out.push('ukrainian-christmas-movies');
- if(a.year>=1920&&a.year<=1950&&a.rec>=4&&a.score>=7)out.push('christmas-classics-1920-1950');
- if(a.score>8)out.push('imdb-over-8');
- if(a.genres.some(g=>/Романтика/.test(g))&&a.rec>=3&&!bad&&a.reaction!=='dislike')out.push('romantic-movies');
- }
- if(main&&a.rec>=3&&!bad&&!a.genres.some(g=>/Бойовик/.test(g))&&!['dislike','Не сподобалося'].includes(a.reaction))out.push('festive-mood');
- if(a.votes>=1000&&a.votes<10000&&a.score>=7&&a.rec>=4)out.push('underrated-movies');
- for(const d of definitions(now))if(d.id.startsWith('new-year-')&&newyear)out.push(d.id);else if(d.id==='new-christmas-'+a.year&&christmas)out.push(d.id);
- return out;
-}
-function membership(f,now=new Date()){
- if(Object.hasOwn(f,'titleUK'))return split(f.thematicCollections).filter(valid);
- const removed=new Set(split(f.collectionExclude));return [...new Set([...automatic(f,now),...split(f.collectionInclude)])].filter(id=>valid(id)&&!removed.has(id));
+// Static collections. filmIds in catalogue.thematicDefinitions are authoritative.
+function context(){return root.XMAS_PUBLIC_CATALOG||root.CHRIS_CATALOG;}
+function membership(f,defs){
+ const all=defs||context()?.thematicDefinitions;
+ return all?all.filter(d=>(d.filmIds||[]).includes(f.id)).map(d=>d.id):split(f.thematicCollections);
 }
 function matches(f,id){return membership(f).includes(id);}
+function ordered(films,ids,defs){const positions=new Map();for(const id of ids)for(const filmId of (defs||context()?.thematicDefinitions||[]).find(d=>d.id===id)?.filmIds||[])if(!positions.has(filmId))positions.set(filmId,positions.size);return [...films].sort((a,b)=>(positions.get(a.id)??Infinity)-(positions.get(b.id)??Infinity));}
+function validateDefinitions(input,films,{allowMissing=false}={}){
+ if(!Array.isArray(input)||input.length>500)throw Error('Некоректний список добірок (до 500).');
+ const seen=new Set(),ids=new Set(films.map(f=>f.id));
+ return input.map(d=>{
+  if(!d||typeof d.id!=='string'||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(d.id)||d.id.length>120||seen.has(d.id))throw Error('Некоректний або повторний ID добірки.');seen.add(d.id);
+  const out={id:d.id,title:{},description:{},hidden:d.hidden===true,local:d.local!==false,public:d.public!==false,filmIds:[]};
+  for(const lang of ['uk','pl','en'])for(const key of ['title','description']){
+   const value=d[key]?.[lang];if(typeof value!=='string'||!value.trim()||value.length>(key==='title'?300:5000))throw Error('Заповніть назву й опис усіма трьома мовами.');
+   if(/(?:[a-z]:[\\/]|file:\/\/|\\\\|Posters__3_Only Local|__catalog\/posters)/i.test(value))throw Error('Текст добірки не може містити локальні шляхи.');
+   out[key][lang]=value.trim();
+  }
+  if(!Array.isArray(d.filmIds)||d.filmIds.length>films.length+10000||d.filmIds.some(id=>typeof id!=='string'||!id||id.length>200||(!allowMissing&&!ids.has(id))))throw Error('Невідомий ID фільму. Оновіть редактор.');
+  out.filmIds=[...new Set(d.filmIds)];return out;
+ });
+}
+function ensure(catalogue){
+ if(Array.isArray(catalogue.thematicDefinitions))return false;
+ catalogue.thematicDefinitions=definitions().map(d=>({...d,hidden:false,local:true,public:true,filmIds:catalogue.films.filter(f=>split(f.thematicCollections).includes(d.id)).map(f=>f.id)}));return true;
+}
+function project(catalogue){ensure(catalogue);for(const f of catalogue.films){f.thematicCollections=membership(f,catalogue.thematicDefinitions);delete f.collectionInclude;delete f.collectionExclude;}}
+function visible(catalogue,publicSite=false){return(catalogue?.thematicDefinitions||definitions()).filter(d=>!d.hidden&&d[publicSite?'public':'local']!==false);}
 const words={uk:{title:'Тематичні добірки',all:'Усі добірки',copy:'Копіювати посилання',open:'Відкрити сторінку добірки',copied:'Посилання скопійовано'},pl:{title:'Kolekcje tematyczne',all:'Wszystkie kolekcje',copy:'Kopiuj link',open:'Otwórz stronę kolekcji',copied:'Link skopiowany'},en:{title:'Thematic collections',all:'All collections',copy:'Copy link',open:'Open collection page',copied:'Link copied'}};
-const api={definitions,normalize,automatic,membership,matches,facts,words,split};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.XMAS_THEMATIC=api;
+const api={definitions,normalize,ordered,membership,matches,words,split,validateDefinitions,ensure,project,visible};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.XMAS_THEMATIC=api;
 })(typeof globalThis==='undefined'?this:globalThis);

@@ -3,6 +3,7 @@ https://xmas-film.github.io/collections/best-christmas-movies/
 https://xmas-film.github.io/collections/christmas-animation/
 https://xmas-film.github.io/collections/christmas-classics-1920-1950/
 https://xmas-film.github.io/collections/christmas-classics/
+https://xmas-film.github.io/collections/collection-57a8f640-5609-4c68-9641-883519c7840a/
 https://xmas-film.github.io/collections/family-movies/
 https://xmas-film.github.io/collections/festive-mood/
 https://xmas-film.github.io/collections/imdb-over-8/
@@ -17,6 +18,7 @@ https://xmas-film.github.io/en/collections/best-christmas-movies/
 https://xmas-film.github.io/en/collections/christmas-animation/
 https://xmas-film.github.io/en/collections/christmas-classics-1920-1950/
 https://xmas-film.github.io/en/collections/christmas-classics/
+https://xmas-film.github.io/en/collections/collection-57a8f640-5609-4c68-9641-883519c7840a/
 https://xmas-film.github.io/en/collections/family-movies/
 https://xmas-film.github.io/en/collections/festive-mood/
 https://xmas-film.github.io/en/collections/imdb-over-8/
@@ -32,6 +34,7 @@ https://xmas-film.github.io/pl/collections/best-christmas-movies/
 https://xmas-film.github.io/pl/collections/christmas-animation/
 https://xmas-film.github.io/pl/collections/christmas-classics-1920-1950/
 https://xmas-film.github.io/pl/collections/christmas-classics/
+https://xmas-film.github.io/pl/collections/collection-57a8f640-5609-4c68-9641-883519c7840a/
 https://xmas-film.github.io/pl/collections/family-movies/
 https://xmas-film.github.io/pl/collections/festive-mood/
 https://xmas-film.github.io/pl/collections/imdb-over-8/
