@@ -6,7 +6,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const prefix=lang=>lang==='uk'?'/':'/'+lang+'/',pagePath=(id,lang)=>prefix(lang)+'collections/'+id+'/';
 const title=(f,l)=>f[({uk:'titleUK',pl:'titlePL',en:'titleEN'})[l]]||f.originalTitle||f.titleEN||f.titleUK||f.id;
 const text=(f,key,l)=>f[key+(l==='uk'?'':l.toUpperCase())]||f[key]||'';
-function available(catalog={},now=new Date()){return (catalog.thematicDefinitions||C.definitions(now)).filter(d=>!d.hidden&&d.public!==false).map(d=>({...d,films:d.filmIds?d.filmIds.map(id=>(catalog.films||[]).find(f=>f.id===id)).filter(Boolean):(catalog.films||[]).filter(f=>C.split(f.thematicCollections).includes(d.id))}));}
+function available(catalog={},now=new Date()){const explicit=Array.isArray(catalog.thematicDefinitions);return (explicit?catalog.thematicDefinitions:C.definitions(now)).filter(d=>!d.hidden&&d.public!==false).map(d=>({...d,films:d.filmIds?d.filmIds.map(id=>(catalog.films||[]).find(f=>f.id===id)).filter(Boolean):(catalog.films||[]).filter(f=>C.split(f.thematicCollections).includes(d.id))})).filter(d=>explicit||d.films.length);}
 function navigation(catalog,lang){const entries=available(catalog);return entries.length?'<nav aria-label="'+esc(C.words[lang].title)+'" data-thematic-links>'+entries.map(d=>'<a href="'+pagePath(d.id,lang)+'">'+esc(d.title[lang])+' ('+d.films.length+')</a>').join(' · ')+'</nav>':'';}
 function links(catalog,lang){const nav=navigation(catalog,lang);return nav?'<details class="thematic-directory" data-thematic-directory><summary>'+esc(C.words[lang].title)+'</summary>'+nav+'</details>':'';}
 function render(d,lang){

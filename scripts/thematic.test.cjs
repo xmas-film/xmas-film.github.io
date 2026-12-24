@@ -31,3 +31,11 @@ test('no future automatic season creation; migration preserves existing fields a
  const catalogue={films:[{id:'one',thematicCollections:['family-movies']},{id:'two',thematicCollections:['family-movies']}]};
  assert.equal(C.ensure(catalogue),true);assert.deepEqual(catalogue.thematicDefinitions.find(d=>d.id==='family-movies').filmIds,['one','two']);assert.equal(C.ensure(catalogue),false);
 });
+
+test('legacy catalogues without configured collections do not invent empty pages during CI',()=>{
+ const fixture={films:[{id:'one',titleUK:'Film',type:'movie',year:2025},{id:'two',titleUK:'Series',type:'series'}]};
+ assert.equal(pages.files(fixture).size,0);
+ assert.equal(pages.navigation(fixture,'uk'),'');
+ assert.equal(pages.files({...fixture,thematicDefinitions:[]}).size,0);
+ assert.equal(pages.files({...fixture,thematicDefinitions:[{...def,filmIds:[]}]}).size,3);
+});

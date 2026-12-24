@@ -38,3 +38,12 @@ test('IndexNow waits for a verified deployment and handles accepted notification
  await assert.rejects(notify({sitemapXML:xml,fetcher:async(url,options)=>{if(options.method==='POST')submitted=true;return new Response('not ready',{status:404});},sleep:async()=>{}}),/Deployment not verified/);
  assert.equal(submitted,false);
 });
+
+test('regeneration updates visible dates and data revision from the current public dataset',()=>{
+ const html='<html lang="uk"><head><title>Old</title><script src="data/catalog-data.js?rev=old"></script></head><body><time id="hero-date">—</time><time id="public-build-date" datetime="2026-12-22">22.12.2026</time></body></html>';
+ const catalog={films:[],thematicDefinitions:[],updatedAt:'2026-12-24T13:00:00.000Z'};
+ const current=seo.updateHome(html,catalog);
+ assert.equal((current.match(/24\.12\.2026/g)||[]).length,2);
+ assert(current.includes('data/catalog-data.js?rev='+Date.parse(catalog.updatedAt)));
+ assert.equal(seo.updateHome(current,catalog),current);
+});
