@@ -1,2 +1,6 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# GitHub Desktop executes hooks through Git Bash: retain Unix shebang line endings.
+.githooks/* text eol=lf
+*.sh text eol=lf

@@ -5,6 +5,7 @@ import json
 import re
 from pathlib import Path
 import os
+import subprocess
 if os.environ.get('GITHUB_ACTIONS') != 'true':
     raise SystemExit('This step runs only on GitHub Actions. Local files already form the public site.')
 from PIL import Image, ImageOps
@@ -14,9 +15,11 @@ site = root / '_site'
 if not (site / 'data/catalog.json').is_file():
     raise SystemExit('Build _site first with node scripts/build-pages.mjs')
 catalog = json.loads((site / 'data/catalog.json').read_text(encoding='utf-8'))
-paths = {'assets/placeholders/ai-default.webp', 'assets/placeholders/netflix-placeholder.webp'}
-for film in catalog['films']:
-    paths.update(film.get(k) for k in ('aiPosterPath', 'placeholderPosterPath', 'posterPath') if film.get(k))
+# Use the exact same input policy as the local Node preflight. Remote YouTube
+# thumbnails stay remote and are neither downloaded nor passed to Pillow.
+paths = json.loads(subprocess.check_output(
+    ['node', str(root / 'scripts/poster-inputs.cjs'), str(site)], text=True, encoding='utf-8'
+))
 out = site / 'assets/poster-previews'
 out.mkdir(parents=True, exist_ok=True)
 manifest = {}

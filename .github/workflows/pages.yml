@@ -21,30 +21,32 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: '22'
-      - uses: actions/setup-python@v5
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check publication readiness (same as GitHub Desktop)
+        run: node scripts/preflight.cjs
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Install image encoder
         run: python -m pip install Pillow==12.0.0
-      - uses: actions/configure-pages@v5
-      - name: Check sitemap and Google verification protection
-        run: node --test scripts/search-index.test.cjs scripts/multilingual.test.cjs scripts/analytics.test.cjs scripts/thematic.test.cjs scripts/file-preview.test.cjs scripts/placeholders.test.cjs
+      - uses: actions/configure-pages@v6
       - name: Generate index.html from original HTML
         run: node scripts/build-pages.mjs
       - name: Optimize public poster delivery
         run: python scripts/optimize-images.py
       - name: Validate public SEO and local links
         run: node scripts/validate-seo.mjs
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+          include-hidden-files: true
       - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
       - name: Verify published XML and text sitemaps
         run: node scripts/verify-live-sitemaps.mjs
       - name: Verify published multilingual Open Graph previews

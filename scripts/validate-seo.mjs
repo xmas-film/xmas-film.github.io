@@ -7,6 +7,7 @@ import searchIndex from './search-index.cjs';
 import collections from './collection-pages.cjs';
 import multilingualAudit from './audit-multilingual.cjs';
 import social from './social-preview.cjs';
+import posterInputs from './poster-inputs.cjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const out=process.env.GITHUB_ACTIONS==='true'?path.join(root,'_site'):root,origin='https://xmas-film.github.io/';
 const catalog=JSON.parse(await fs.readFile(path.join(out,'data/catalog.json'),'utf8'));
@@ -57,11 +58,12 @@ for(const lang of ['uk','pl','en']){const legacy=await fs.readFile(path.join(out
 const sitemap=await fs.readFile(path.join(out,'sitemap.xml'),'utf8');
 assert.ok(!sitemap.includes('catalogue.html'));
 assert.ok(!sitemap.includes('google')&&!sitemap.includes('SI_GitHub_Xmas_collection_page.html'));
-assert.equal((sitemap.match(/<loc>/g)||[]).length,6+collections.urls(catalog).length);
+// Discover current routes; adding a legitimate public page must not require a fixed count update.
+for(const [name,bytes] of await searchIndex.searchFiles(out,{managedCollections:true,generatedPages:collections.files(catalog)}))assert((await fs.readFile(path.join(out,name))).equals(bytes),name+' differs from canonical public routes');
 for(const match of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)){const pathname=new URL(match[1]).pathname;await fs.access(path.join(out,pathname.slice(1)+(pathname.endsWith('/')?'index.html':'')));}
 const proof=await searchIndex.checkVerification(root);
 assert.ok(proof.equals(await fs.readFile(path.join(out,searchIndex.verification))));
-for(const f of catalog.films)for(const key of ['posterPath','placeholderPosterPath','aiPosterPath'])if(f[key])await fs.access(path.join(out,f[key]));
+for(const name of posterInputs.publicPosterPaths(catalog))await fs.access(path.join(out,name));
 const context={window:{}};vm.runInNewContext(await fs.readFile(path.join(out,'data/poster-previews.js'),'utf8'),context,{timeout:1000});
 for(const variants of Object.values(context.window.XMAS_POSTER_PREVIEWS))for(const v of variants)await fs.access(path.join(out,v.src));
 

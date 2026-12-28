@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+root=$(git rev-parse --show-toplevel)
+if command -v node >/dev/null 2>&1; then
+  node_bin=$(command -v node)
+elif [ -x "$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe" ]; then
+  node_bin="$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe"
+elif [ -x '/c/Program Files/nodejs/node.exe' ]; then
+  node_bin='/c/Program Files/nodejs/node.exe'
+else
+  echo 'PUBLICATION BLOCKED: Node.js 24 LTS (or 22+) is required. Run CHECK-BEFORE-GITHUB.cmd.' >&2
+  exit 1
+fi
+exec "$node_bin" "$root/scripts/preflight.cjs" "$@"
