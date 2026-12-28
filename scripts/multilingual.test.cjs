@@ -43,7 +43,10 @@ test('regeneration updates visible dates and data revision from the current publ
  const html='<html lang="uk"><head><title>Old</title><script src="data/catalog-data.js?rev=old"></script></head><body><time id="hero-date">—</time><time id="public-build-date" datetime="2026-12-22">22.12.2026</time></body></html>';
  const catalog={films:[],thematicDefinitions:[],updatedAt:'2026-12-24T13:00:00.000Z'};
  const current=seo.updateHome(html,catalog);
- assert.equal((current.match(/24\.12\.2026/g)||[]).length,2);
+ assert(current.includes('<time id="hero-date" datetime="2026-12-24T13:00:00.000Z">24.12.2026</time>'));
+ const configText=require('node:fs').readFileSync(require('node:path').join(__dirname,'../data/site-config.js'),'utf8');
+ const codeDate=/siteBuildDate:["']([^"']+)["']/.exec(configText)[1];
+ assert(current.includes('<time id="public-build-date" datetime="'+codeDate+'">'+codeDate.split('-').reverse().join('.')+'</time>'));
  assert(current.includes('data/catalog-data.js?rev='+Date.parse(catalog.updatedAt)));
  assert.equal(seo.updateHome(current,catalog),current);
 });

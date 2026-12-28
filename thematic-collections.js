@@ -62,9 +62,13 @@ function validateDefinitions(input,films,{allowMissing=false}={}){
   out.filmIds=[...new Set(d.filmIds)];return out;
  });
 }
+function ensureSeries(catalogue){
+ const id='tv-series',old=catalogue.thematicDefinitions.find(d=>d.id===id),definition=old||{id,title:{uk:'Серіали',pl:'Seriale',en:'TV series'},description:{uk:'Серіали та мінісеріали з наявного каталогу, включно з анімаційними серіалами.',pl:'Seriale i miniseriale z katalogu, w tym seriale animowane.',en:'Series and miniseries in the catalogue, including animated series.'},hidden:false,local:true,public:true};
+ const before=JSON.stringify(catalogue.thematicDefinitions);definition.filmIds=catalogue.films.filter(f=>['series','miniseries'].includes(f.type)||/серіал|mini.?series|tv.?series/i.test([f.sourceType,f.originalType].filter(Boolean).join(' '))).map(f=>f.id);catalogue.thematicDefinitions=catalogue.thematicDefinitions.filter(d=>d.id!==id);catalogue.thematicDefinitions.splice(1,0,definition);return JSON.stringify(catalogue.thematicDefinitions)!==before;
+}
 function ensure(catalogue){
- if(Array.isArray(catalogue.thematicDefinitions))return false;
- catalogue.thematicDefinitions=definitions().map(d=>({...d,hidden:false,local:true,public:true,filmIds:catalogue.films.filter(f=>split(f.thematicCollections).includes(d.id)).map(f=>f.id)}));return true;
+ if(Array.isArray(catalogue.thematicDefinitions))return ensureSeries(catalogue);
+ catalogue.thematicDefinitions=definitions().map(d=>({...d,hidden:false,local:true,public:true,filmIds:catalogue.films.filter(f=>split(f.thematicCollections).includes(d.id)).map(f=>f.id)}));ensureSeries(catalogue);return true;
 }
 function project(catalogue){ensure(catalogue);for(const f of catalogue.films){f.thematicCollections=membership(f,catalogue.thematicDefinitions);delete f.collectionInclude;delete f.collectionExclude;}}
 function visible(catalogue,publicSite=false){return(catalogue?.thematicDefinitions||definitions()).filter(d=>!d.hidden&&d[publicSite?'public':'local']!==false);}

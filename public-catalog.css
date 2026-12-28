@@ -6,3 +6,5 @@
 #collections [data-collection][hidden]{display:none;}
 
 .public-year-heading{grid-column:1/-1;margin:8px 0 -4px;padding-bottom:7px;border-bottom:1px solid #344831;color:var(--gold);font-size:20px;font-weight:600;}
+
+.public-season-posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;align-items:start}.public-season-posters>div{min-width:0}.public-season-posters .public-poster{width:100%;height:auto}.public-season-posters img{object-fit:cover}.public-season-posters>div>span{display:block;font-size:12px;text-align:center}.public-season-nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.public-season-nav [aria-current=page]{font-weight:bold}

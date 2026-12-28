@@ -62,13 +62,18 @@ function updateHome(source,catalog={},lang='uk'){
  html=html.replace(/(<select id="thematic-filter"[^>]*>)[\s\S]*?(<\/select>)/,(_,a,b)=>a+'<option value="">'+escape(collections.words[lang].all)+'</option>'+collections.available(catalog).map(d=>'<option value="'+d.id+'">'+escape(d.title[lang])+' ('+d.films.length+')</option>').join('')+b);
  html=html.replace(/((?:thematic-collections|thematic-ui|public-catalog)\.js)\?rev=[^"\s]+/g,"$1?rev=20261224-share");
  html=html.replace(/(thematic-ui\.js\?rev=)[^"\s]+/g,"$120261224-below-island");
+ const presentationConfig=require('node:fs').readFileSync(require('node:path').join(__dirname,'../data/site-config.js'),'utf8');
+ const codeDate=/siteBuildDate:["']([^"']+)["']/.exec(presentationConfig)?.[1];
+ if(codeDate)html=html.replace(/<time\b[^>]*\bid="public-build-date"[^>]*>[\s\S]*?<\/time>/g,'<time id="public-build-date" datetime="'+codeDate+'">'+codeDate.split('-').reverse().join('.')+'</time>');
  const buildDate=new Date(catalog.updatedAt);
  if(Number.isFinite(buildDate.getTime())){
   const label=new Intl.DateTimeFormat('uk',{timeZone:'Europe/Warsaw',day:'2-digit',month:'2-digit',year:'numeric'}).format(buildDate);
-  html=html.replace(/<time\b[^>]*\bid="(public-build-date|hero-date)"[^>]*>[\s\S]*?<\/time>/g,(_,id)=>'<time id="'+id+'" datetime="'+buildDate.toISOString()+'">'+label+'</time>');
+  html=html.replace(/<time\b[^>]*\bid="(hero-date)"[^>]*>[\s\S]*?<\/time>/g,(_,id)=>'<time id="'+id+'" datetime="'+buildDate.toISOString()+'">'+label+'</time>');
   html=html.replace(/(data\/catalog-data\.js)(?:\?[^"\s]*)?/g,(_,name)=>name+'?rev='+buildDate.getTime());
  }
  html=html.replace(/((?:multi-filter|thematic-ui|thematic-collections)\.js)\?rev=[^"\s]+/g,(_,name)=>name+'?rev=20261224-share');
+ if(!html.includes('platform-search.js?rev=2026-12-28-start-1s'))html=html.replace(/<script\b[^>]*src="((?:\.\.\/)*\/?)public-catalog\.js[^>]*>/,(m,prefix)=>'<script src="'+prefix+'platform-search.js?rev=2026-12-28-start-1s" defer></script>'+m);
+ html=html.replace(/((?:platform-search|public-catalog|thematic-ui|public-languages|data\/site-config)\.js)(?:\?rev=[^"\s]+)?/g,'$1?rev=2026-12-28-start-1s');
  return analytics.decorate(rootAssets(html),lang);
 }
 // Tiny compatibility pages replace the retired full-text catalogue; no GA on redirects.

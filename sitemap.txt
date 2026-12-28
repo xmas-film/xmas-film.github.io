@@ -11,6 +11,7 @@ https://xmas-film.github.io/collections/new-christmas-2026/
 https://xmas-film.github.io/collections/new-year-2026-2027/
 https://xmas-film.github.io/collections/romantic-movies/
 https://xmas-film.github.io/collections/teen-movies/
+https://xmas-film.github.io/collections/tv-series/
 https://xmas-film.github.io/collections/ukrainian-christmas-movies/
 https://xmas-film.github.io/collections/underrated-movies/
 https://xmas-film.github.io/en/
@@ -26,6 +27,7 @@ https://xmas-film.github.io/en/collections/new-christmas-2026/
 https://xmas-film.github.io/en/collections/new-year-2026-2027/
 https://xmas-film.github.io/en/collections/romantic-movies/
 https://xmas-film.github.io/en/collections/teen-movies/
+https://xmas-film.github.io/en/collections/tv-series/
 https://xmas-film.github.io/en/collections/ukrainian-christmas-movies/
 https://xmas-film.github.io/en/collections/underrated-movies/
 https://xmas-film.github.io/en/privacy.html
@@ -42,6 +44,7 @@ https://xmas-film.github.io/pl/collections/new-christmas-2026/
 https://xmas-film.github.io/pl/collections/new-year-2026-2027/
 https://xmas-film.github.io/pl/collections/romantic-movies/
 https://xmas-film.github.io/pl/collections/teen-movies/
+https://xmas-film.github.io/pl/collections/tv-series/
 https://xmas-film.github.io/pl/collections/ukrainian-christmas-movies/
 https://xmas-film.github.io/pl/collections/underrated-movies/
 https://xmas-film.github.io/pl/privacy.html

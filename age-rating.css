@@ -1,0 +1,6 @@
+.age-badge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;margin-left:auto;padding:.05em .4em;border:1px solid currentColor;border-radius:.3em;font-size:.82em;font-weight:800;line-height:1.35;white-space:nowrap;vertical-align:middle;background:#201c18}
+.age-badge.age-16{color:#ffe066}.age-badge.age-18{color:#ff7373}
+.tile-year-series,.public-card-copy>.public-year{display:flex;align-items:center;gap:.45rem;width:100%}
+.detail-release-year{display:flex;align-items:center;gap:.65rem}.detail-release-year .age-badge,.detail-age-rating .age-badge,#public-film-dialog .age-badge{margin-left:0}
+.detail-age-rating{display:inline-flex;align-items:center;gap:.25rem}
+.public-detail-copy>.public-year{display:flex;align-items:center;gap:.65rem}.public-detail-copy>.public-year .age-badge{margin-left:0}
