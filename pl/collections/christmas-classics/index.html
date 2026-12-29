@@ -1,8 +1,8 @@
-<!doctype html><html lang="pl"><head><!-- FILE-PREVIEW --><script>(function(){'use strict';var file=location.protocol==='file:',root=file?new URL("../../../",location.href):null;
-window.XMAS_PUBLIC_URL=function(value){if(!file||typeof value!=='string'||value[0]!=='/'||value.slice(0,2)==='//')return value;var u=new URL(value.slice(1),root);if(u.pathname.endsWith('/'))u.pathname+='index.html';return u.href;};
-window.XMAS_PUBLIC_PATHNAME=function(){return file?'/'+location.pathname.slice(root.pathname.length):location.pathname;};
-window.XMAS_PUBLIC_SHARE_URL=function(){if(!file)return location.href;var canonical=document.querySelector('link[rel=canonical]');return new URL(location.search+location.hash,canonical?canonical.href:'https://xmas-film.github.io/').href;};
-if(!file)return;
+<!doctype html><html lang="pl"><head><!-- FILE-PREVIEW --><script>(function(){'use strict';var file=location.protocol==='file:',preview=/^\/__catalog\/public-preview\//.test(location.pathname),root=file?new URL("../../../",location.href):preview?new URL('/__catalog/public-preview/',location.href):null;
+window.XMAS_PUBLIC_URL=function(value){if(!root||typeof value!=='string'||value[0]!=='/'||value.slice(0,2)==='//')return value;var u=new URL(value.slice(1),root);if(u.pathname.endsWith('/'))u.pathname+='index.html';return u.href;};
+window.XMAS_PUBLIC_PATHNAME=function(){return root?'/'+location.pathname.slice(root.pathname.length):location.pathname;};
+window.XMAS_PUBLIC_SHARE_URL=function(){if(!root)return location.href;var canonical=document.querySelector('link[rel=canonical]');return new URL(location.search+location.hash,canonical?canonical.href:'https://xmas-film.github.io/').href;};
+if(!root)return;
 function fix(element){if(element.nodeType!==1)return;for(var attribute of ['src','href']){if(attribute==='href'&&element.tagName!=='A')continue;var value=element.getAttribute(attribute);if(!value)continue;var resolved=window.XMAS_PUBLIC_URL(value);if(attribute==='href'&&resolved===value&&!value.startsWith('#')){try{var u=new URL(value,location.href);if(u.protocol==='file:'&&u.pathname.endsWith('/')){u.pathname+='index.html';resolved=u.href;}}catch(e){}}if(resolved!==value)element.setAttribute(attribute,resolved);}}
 function scan(node){fix(node);if(node.querySelectorAll)node.querySelectorAll('img[src],a[href]').forEach(fix);}
 new MutationObserver(function(records){for(var record of records){if(record.type==='attributes')fix(record.target);else record.addedNodes.forEach(scan);}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src','href']});

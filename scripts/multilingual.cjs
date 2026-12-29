@@ -62,6 +62,7 @@ function updateHome(source,catalog={},lang='uk',options={}){
  html=html.replace(/(<select id="thematic-filter"[^>]*>)[\s\S]*?(<\/select>)/,(_,a,b)=>a+'<option value="">'+escape(collections.words[lang].all)+'</option>'+collections.available(catalog).map(d=>'<option value="'+d.id+'">'+escape(d.title[lang])+' ('+d.films.length+')</option>').join('')+b);
  html=html.replace(/((?:thematic-collections|thematic-ui|public-catalog)\.js)\?rev=[^"\s]+/g,"$1?rev=20261224-share");
  html=html.replace(/(thematic-ui\.js\?rev=)[^"\s]+/g,"$120261224-below-island");
+ if(!html.includes('documentary-presentation.js'))html=html.replace(/<script\b[^>]*src="((?:\.\.\/)*\/?)public-catalog\.js[^>]*>/,(m,prefix)=>'<script src="'+prefix+'documentary-presentation.js?rev=2026-12-29-doc-locales" defer></script>'+m);
  const presentationConfig=options.presentationConfig??require('node:fs').readFileSync(require('node:path').join(__dirname,'../data/site-config.js'),'utf8');
  const codeDate=/siteBuildDate:["']([^"']+)["']/.exec(presentationConfig)?.[1];
  if(codeDate)html=html.replace(/<time\b[^>]*\bid="public-build-date"[^>]*>[\s\S]*?<\/time>/g,'<time id="public-build-date" datetime="'+codeDate+'">'+codeDate.split('-').reverse().join('.')+'</time>');
@@ -72,8 +73,8 @@ function updateHome(source,catalog={},lang='uk',options={}){
   html=html.replace(/(data\/catalog-data\.js)(?:\?[^"\s]*)?/g,(_,name)=>name+'?rev='+buildDate.getTime());
  }
  html=html.replace(/((?:multi-filter|thematic-ui|thematic-collections)\.js)\?rev=[^"\s]+/g,(_,name)=>name+'?rev=20261224-share');
- if(!html.includes('platform-search.js?rev=2026-12-28-start-1s'))html=html.replace(/<script\b[^>]*src="((?:\.\.\/)*\/?)public-catalog\.js[^>]*>/,(m,prefix)=>'<script src="'+prefix+'platform-search.js?rev=2026-12-28-start-1s" defer></script>'+m);
- html=html.replace(/((?:platform-search|public-catalog|thematic-ui|public-languages|data\/site-config)\.js)(?:\?rev=[^"\s]+)?/g,'$1?rev=2026-12-28-start-1s');
+ if(!html.includes('platform-search.js?rev=2026-12-29-doc-locales'))html=html.replace(/<script\b[^>]*src="((?:\.\.\/)*\/?)public-catalog\.js[^>]*>/,(m,prefix)=>'<script src="'+prefix+'platform-search.js?rev=2026-12-29-doc-locales" defer></script>'+m);
+ html=html.replace(/((?:platform-search|public-catalog|thematic-ui|public-languages|data\/site-config)\.js)(?:\?rev=[^"\s]+)?/g,'$1?rev=2026-12-29-doc-locales');
  return analytics.decorate(rootAssets(html),lang);
 }
 // Tiny compatibility pages replace the retired full-text catalogue; no GA on redirects.
