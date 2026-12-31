@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "siteVersion": "1.5",
   "version": "12.615",
-  "updatedAt": "2026-12-29T09:19:53.970Z",
+  "updatedAt": "2026-12-31T08:33:07.039Z",
   "count": 835,
   "files": [
     "documentary-presentation.js",
@@ -446,7 +446,7 @@
     },
     {
       "id": "026_09",
-      "hash": "557d6d81c98de64b679796f535ada2a4aad50695e8c73540cda68db29a511175"
+      "hash": "461dfbf15318796e41d7cb653d04340429b9b8122a464ff3d23043d8496b5dd2"
     },
     {
       "id": "026_10",
@@ -474,7 +474,7 @@
     },
     {
       "id": "025_01",
-      "hash": "ea893ee9f9bdb020883a3be05bdbf8f1e062bafdc48d92f19f00b66f2af19dab"
+      "hash": "71f7665da4d683e80912403c69e2a2a201122f8337c8b97a78567a6a7de7fd1c"
     },
     {
       "id": "025_02",
@@ -1438,7 +1438,7 @@
     },
     {
       "id": "020_12",
-      "hash": "1db2c366b33774e871ded721171d2949fcced08f1891d9e5745210487e41b5e3"
+      "hash": "cdac689b7ad0a103e6210dcfc31312726bb61379acafc479715716c1bdffd974"
     },
     {
       "id": "020_13",
@@ -1546,7 +1546,7 @@
     },
     {
       "id": "020_39",
-      "hash": "d6e46be95dc7533ea073228834e13e5017bba9697274cf907c1061b58e5c971f"
+      "hash": "c78589521995bf9a4bf0bb6c5a1e0ba194e7596f9636319d539e259dd664822a"
     },
     {
       "id": "019_01",
@@ -2998,7 +2998,7 @@
     },
     {
       "id": "987_04",
-      "hash": "75ea2160de8a552985b633e7226c00f1a7b3677bd1756ec7df487d3d6a229979"
+      "hash": "31dacb46d4eec12552f8e1db8e05e1d92fb4751030dfee3e8fc20d4db941deb0"
     },
     {
       "id": "987_05",
@@ -3078,7 +3078,7 @@
     },
     {
       "id": "983_03",
-      "hash": "96ffbd3dc2c7c3f8fe01623a764d9d55d5738f54ce28fa88a12f3c45e194983f"
+      "hash": "9a178483623dcb9aaf43f8c52850d0f4d772c6e5fde3100f5dfe360f5aa27071"
     },
     {
       "id": "983_04",
@@ -3753,5 +3753,5 @@
       "hash": "d33416f8e0d861eb4c166e41676fe3a64eb8a5e071d49360f727b13ff62e4cbe"
     }
   ],
-  "xlsxSha256": "d85f2c3584c07ad624b5a6d1d14c38c4214cc54df72e79e77618c1d9d798feac"
+  "xlsxSha256": "3f837053badc0075a58dc9fb89143731f07f43ac237c18baf0244cd198005218"
 }
