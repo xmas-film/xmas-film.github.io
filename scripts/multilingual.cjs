@@ -75,6 +75,7 @@ function updateHome(source,catalog={},lang='uk',options={}){
  html=html.replace(/((?:multi-filter|thematic-ui|thematic-collections)\.js)\?rev=[^"\s]+/g,(_,name)=>name+'?rev=20261224-share');
  if(!html.includes('platform-search.js?rev=2026-12-29-doc-locales'))html=html.replace(/<script\b[^>]*src="((?:\.\.\/)*\/?)public-catalog\.js[^>]*>/,(m,prefix)=>'<script src="'+prefix+'platform-search.js?rev=2026-12-29-doc-locales" defer></script>'+m);
  html=html.replace(/((?:platform-search|public-catalog|thematic-ui|public-languages|data\/site-config)\.js)(?:\?rev=[^"\s]+)?/g,'$1?rev=2026-12-29-doc-locales');
+ html=html.replace(/(thematic-ui\.js)(?:\?rev=[^"\s]+)?/g,'$1?rev='+(codeDate||new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Warsaw',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()))+'-filter-share');
  return analytics.decorate(rootAssets(html),lang);
 }
 // Tiny compatibility pages replace the retired full-text catalogue; no GA on redirects.
